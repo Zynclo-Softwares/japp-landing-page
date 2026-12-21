@@ -1,21 +1,4 @@
-import { useEffect, useState } from 'react';
-
-export default function JobTrackerSection() {
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains('dark')
-  );
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, { attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const IMG_LIGHT = '/images/job-tracker-light.png';
-  const IMG_DARK = '/images/job-tracker-dark.png';
-
+export default function JobTrackerSection({ theme = 'light' }) {
   return (
     <section className="py-24 lg:py-32 bg-muted/30">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
@@ -39,7 +22,9 @@ export default function JobTrackerSection() {
 
         <div className="flex justify-center">
           <img
-            src={isDark ? IMG_DARK : IMG_LIGHT}
+            src={`/images/job-tracker-${theme}.webp`}
+            width={1024}
+            height={theme === 'dark' ? 633 : 632}
             alt="Job Tracker Dashboard"
             className="w-full rounded-2xl shadow-2xl"
             style={{ maxWidth: 860, objectFit: 'cover' }}

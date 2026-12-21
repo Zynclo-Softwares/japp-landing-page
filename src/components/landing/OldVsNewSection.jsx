@@ -1,21 +1,8 @@
-import { useEffect, useState } from 'react';
 import JustApplyCard3D from './JustApplyCard3D.jsx';
 
-const IMG_LIGHT = '/images/old-vs-new-light.png';
-const IMG_DARK = '/images/old-vs-new-dark.png';
-
-export default function OldVsNewSection() {
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains('dark')
-  );
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, { attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
+export default function OldVsNewSection({ theme = 'light' }) {
+  const image = `/images/old-vs-new-${theme}`;
+  const width = theme === 'dark' ? 959 : 948;
 
   return (
     <section className="py-24 lg:py-32" id="features">
@@ -42,11 +29,22 @@ export default function OldVsNewSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Old way image — desktop only */}
-          <img
-            src={isDark ? IMG_DARK : IMG_LIGHT}
-            alt="The old way"
-            className="hidden lg:block w-full rounded-3xl"
-          />
+          <picture className="hidden lg:block">
+            <source
+              media="(min-width: 64rem)"
+              srcSet={`${image}-528.webp 528w, ${image}.webp ${width}w`}
+              sizes="min(528px, 50vw - 3rem)"
+            />
+            <img
+              src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+              width={width}
+              height={1024}
+              alt="The old way"
+              className="w-full rounded-3xl"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           {/* 3D Just Apply card */}
           <div className="flex items-center justify-center mt-2 lg:py-8 scale-90 lg:scale-100 origin-center">
             <JustApplyCard3D />
