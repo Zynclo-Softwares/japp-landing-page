@@ -30,8 +30,8 @@ export default function Footer() {
           <div className="flex items-center gap-2 font-black text-base tracking-tight text-foreground">
             <img
               src={isDark
-                ? "https://media.base44.com/images/public/69c758b2cd46d17f5c7b2dd0/d4d0bfd36_just-apply-icon.svg"
-                : "https://media.base44.com/images/public/69c758b2cd46d17f5c7b2dd0/cb2b88d8e_just-apply-icon-knockout.svg"}
+                ? "/images/just-apply-icon.svg"
+                : "/images/just-apply-icon-knockout.svg"}
               alt="Just Apply logo"
               className="w-6 h-6 object-contain"
             />

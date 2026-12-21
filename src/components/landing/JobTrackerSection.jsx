@@ -13,8 +13,8 @@ export default function JobTrackerSection() {
     return () => observer.disconnect();
   }, []);
 
-  const IMG_LIGHT = 'https://media.base44.com/images/public/69c758b2cd46d17f5c7b2dd0/9f4cc7c61_image.png';
-  const IMG_DARK = 'https://media.base44.com/images/public/69c758b2cd46d17f5c7b2dd0/6626c2fea_image.png';
+  const IMG_LIGHT = '/images/job-tracker-light.png';
+  const IMG_DARK = '/images/job-tracker-dark.png';
 
   return (
     <section className="py-24 lg:py-32 bg-muted/30">
