@@ -1,4 +1,3 @@
-import ImagePlaceholder from './ImagePlaceholder';
 import DownloadButtons from './DownloadButtons.jsx';
 
 const IMG9_PROMPT =

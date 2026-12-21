@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import NoiseOverlay from '../components/landing/NoiseOverlay.jsx';
-import PromoBar from '../components/landing/PromoBar.jsx';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
 import OldVsNewSection from '../components/landing/OldVsNewSection.jsx';

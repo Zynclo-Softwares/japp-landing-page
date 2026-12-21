@@ -1,39 +1,20 @@
-**Welcome to your Base44 project** 
+# Just Apply landing page
 
-**About**
+Static React and Vite site for [Just Apply](https://just-apply.zynclo.com/).
 
-View and Edit  your app on [Base44.com](http://Base44.com) 
+## Local development
 
-This project contains everything you need to run your app locally.
+Use Node.js 24 and npm, matching the deployment workflow. No account, API key, or `.env` file is needed to build the site.
 
-**Edit the code in your local development environment**
-
-Any change pushed to the repo will also be reflected in the Base44 Builder.
-
-**Prerequisites:** 
-
-1. Clone the repository using the project's Git URL 
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
-
-```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
-
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
+```sh
+npm ci
+npm run dev
 ```
 
-Run the app: `npm run dev`
+Run `npm run lint` and `npm run typecheck` to check the source. Run `npm run build` followed by `npm run preview` to test the production build.
 
-**Publish your changes**
+## Hosting and downloads
 
-Open [Base44.com](http://Base44.com) and click on Publish.
+Pushes to `main` run `.github/workflows/deploy.yml`, which publishes `dist/` to GitHub Pages. `public/CNAME` sets the custom domain, and `public/images/` contains the icons, social image and theme-specific screenshots.
 
-**Docs & Support**
-
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+The download buttons read the public release index from `https://just-apply-app.zynclo.com/api/downloads/latest`. That service is separate from the static site. If it is unavailable, the page still loads and shows a download availability message.

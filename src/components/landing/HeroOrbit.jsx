@@ -1,6 +1,5 @@
 import { useRef, useEffect } from 'react';
 import { FileSearch, Building2, Mail, LayoutDashboard, Sparkles, ClipboardCheck, BriefcaseBusiness, UserCheck, Zap, FileText } from 'lucide-react';
-import { createRoot } from 'react-dom/client';
 
 const chips = [
   { icon: FileSearch,        label: 'JD Parser' },
