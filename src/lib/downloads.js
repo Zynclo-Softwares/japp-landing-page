@@ -9,7 +9,10 @@
  */
 
 export const DOWNLOAD_API_BASE = 'https://just-apply-app.zynclo.com';
-export const DOWNLOADS_ENDPOINT = `${DOWNLOAD_API_BASE}/api/downloads/latest`;
+// The API permits browser requests from the live site, not localhost.
+// Vite serves the public index locally during development and preview.
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname);
+export const DOWNLOADS_ENDPOINT = `${local ? '' : DOWNLOAD_API_BASE}/api/downloads/latest`;
 
 /** Display order + labels. The API keys assets by these same `os` values. */
 export const OS_META = {
