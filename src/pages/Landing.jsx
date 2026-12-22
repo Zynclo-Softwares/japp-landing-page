@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
+import DemoVideoSection from '../components/landing/DemoVideoSection.jsx';
 import OldVsNewSection from '../components/landing/OldVsNewSection.jsx';
 import ProfileFirstSection from '../components/landing/ProfileFirstSection.jsx';
 import BYOTemplateSection from '../components/landing/BYOTemplateSection.jsx';
@@ -42,6 +43,7 @@ export default function Landing() {
 
       <main id="main-content" tabIndex={-1}>
         <HeroSection release={release} />
+        <DemoVideoSection />
         <OldVsNewSection theme={theme} />
         <ProfileFirstSection />
         <BYOTemplateSection />

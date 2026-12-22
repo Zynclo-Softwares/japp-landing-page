@@ -35,10 +35,8 @@ export default function Nav({ theme, toggleTheme }) {
             {dark ? <Sun aria-hidden="true" size={19} /> : <Moon aria-hidden="true" size={19} />}
           </button>
           <a
-            href="https://youtu.be/kmzKrYFHxV8"
+            href="#demo"
             aria-label="Watch preview"
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-foreground/20 px-2.5 text-sm font-bold transition-colors hover:bg-muted sm:px-4"
           >
             <PlayCircle aria-hidden="true" size={18} className="text-[var(--accent-ink)]" />
