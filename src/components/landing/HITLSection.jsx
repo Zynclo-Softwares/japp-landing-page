@@ -1,6 +1,6 @@
 export default function HITLSection() {
   return (
-    <section className="border-t border-border bg-card py-16 md:py-24">
+    <section className="border-t border-border bg-card py-12 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div>
           <p className="mb-3 text-sm font-semibold text-[var(--accent-ink)]">
@@ -24,7 +24,7 @@ export default function HITLSection() {
           </dl>
         </div>
 
-        <div>
+        <div className="hidden md:block">
           <h3 className="mb-3 text-sm font-semibold text-[var(--accent-ink)]">Prompt steering</h3>
           <dl className="divide-y divide-border border-y border-border">
             {[

@@ -14,7 +14,7 @@ function ResearchIllustration() {
         <span className="text-xl font-bold">Anthropic</span>
         <span className="text-sm font-semibold text-muted-foreground">Company dossier</span>
       </figcaption>
-      <ul className="grid gap-5 py-6">
+      <ul className="grid gap-4 py-5 md:gap-5 md:py-6">
         {researchItems.map(({ icon: Icon, label, sub }) => (
           <li key={label} className="flex items-center gap-3">
             <Icon aria-hidden="true" size={20} className="shrink-0 text-[var(--accent-ink)]" />
@@ -35,7 +35,7 @@ function ResearchIllustration() {
 
 export default function CompanyResearchSection() {
   return (
-    <section className="bg-muted/60 px-5 py-16 md:px-8 md:py-24">
+    <section className="bg-muted/60 px-5 py-12 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-xl items-center gap-10 lg:max-w-6xl lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">Deep company research</p>

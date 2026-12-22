@@ -25,21 +25,21 @@ const steps = [
 export default function ProfileFirstSection() {
   const tilt = useTilt(6);
   return (
-    <section id="how-it-works" className="bg-muted/60 px-5 py-16 md:py-24">
-      <header className="mb-10 text-center">
+    <section id="how-it-works" className="bg-muted/60 px-5 py-12 md:py-24">
+      <header className="mb-8 text-center md:mb-10">
         <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">How it works</p>
         <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight md:text-5xl">
           You focus on your profile.<br />We handle the rest.
         </h2>
       </header>
-      <ol className="mx-auto max-w-xl space-y-4 md:max-w-4xl md:space-y-0">
+      <ol className="mx-auto max-w-xl space-y-3 md:max-w-4xl md:space-y-0">
         {steps.map(({ title, desc }, index) => (
           <li key={title} className="relative md:w-1/2 md:odd:pr-5 md:odd:text-right md:even:ml-auto md:even:pl-5">
-            <div {...tilt} className="surface-card tilt step-card rounded-2xl bg-card p-5 md:p-6">
-              <span aria-hidden="true" className="step-num text-2xl font-extrabold text-[var(--accent-ink)]">
+            <div {...tilt} className="surface-card tilt step-card grid grid-cols-[2.75rem_1fr] rounded-2xl bg-card p-4 md:block md:p-6">
+              <span aria-hidden="true" className="step-num row-span-2 text-2xl font-extrabold text-[var(--accent-ink)]">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="mb-1 mt-2 text-xl font-bold">{title}</h3>
+              <h3 className="mb-1 text-lg font-bold md:mt-2 md:text-xl">{title}</h3>
               <p className="leading-relaxed text-foreground/75">{desc}</p>
             </div>
             {index < steps.length - 1 && (

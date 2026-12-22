@@ -21,7 +21,7 @@ export default function DownloadButtons({ release, tone = 'light', size = 'md', 
             <a
               key={os}
               href={asset ? assetHref(asset) : undefined}
-              className={`download-link rounded-xl border text-center transition-colors ${
+              className={`download-link squishy rounded-xl border text-center transition-colors ${
                 os === primary ? primaryStyle : 'border-foreground/20 bg-card text-foreground'
               } ${loading ? 'pointer-events-none' : 'hover:border-current'}`}
             >

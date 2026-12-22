@@ -9,7 +9,7 @@ const creditPacks = [
 export default function PricingSection() {
   const tilt = useTilt(7);
   return (
-    <section className="border-t border-border py-16 md:py-24" id="pricing">
+    <section className="border-t border-border py-12 md:py-24" id="pricing">
       <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
         <p className="mb-3 text-center text-sm font-semibold text-[var(--accent-ink)]">Pricing</p>
         <h2 className="text-balance text-center text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -44,7 +44,8 @@ export default function PricingSection() {
               href="#download"
               className="block rounded-xl bg-primary px-2 py-3 text-center font-bold text-primary-foreground hover:underline"
             >
-              Download Just Apply
+              <span className="touch-hidden">Download Just Apply</span>
+              <span className="touch-only">Get it on my computer</span>
             </a>
           </div>
 

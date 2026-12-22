@@ -55,7 +55,7 @@ function Globe() {
 
 export default function ApplyAnywhereSection() {
   return (
-    <section className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-[clamp(11rem,25vw,17rem)] pt-16 text-center md:pt-24">
+    <section className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-[clamp(11rem,25vw,17rem)] pt-12 text-center md:pt-24">
       <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">Apply anywhere on the internet</p>
       <h2 className="text-3xl font-bold tracking-tight md:text-5xl">No job-board lock-in.<br />No API limits.</h2>
       <p className="mt-5 text-lg text-foreground/75">If a human can apply, Just Apply can apply.</p>

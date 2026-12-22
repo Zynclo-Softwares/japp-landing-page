@@ -9,10 +9,10 @@ export default function DemoVideoSection() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="px-5 py-16 md:px-8 md:py-24">
+    <section id="demo" aria-labelledby="demo-heading" className="px-5 py-12 md:px-8 md:py-24">
       <div className="mx-auto max-w-5xl">
         <p className="mb-3 text-center text-sm font-bold text-[var(--accent-ink)]">See it in action</p>
-        <h2 id="demo-heading" className="mb-10 text-balance text-center text-3xl font-bold tracking-tight md:text-5xl">
+        <h2 id="demo-heading" className="mb-8 text-balance text-center text-3xl font-bold tracking-tight md:text-5xl">
           Watch an application go from job post to ready to submit.
         </h2>
         <div className="surface-card relative aspect-video overflow-hidden rounded-2xl bg-neutral-950">

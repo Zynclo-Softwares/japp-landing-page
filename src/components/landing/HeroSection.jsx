@@ -1,4 +1,5 @@
 import DownloadButtons from './DownloadButtons.jsx';
+import SendToComputer from './SendToComputer.jsx';
 
 export default function HeroSection({ release }) {
   return (
@@ -16,8 +17,11 @@ export default function HeroSection({ release }) {
           Build your profile once. Just Apply researches each company, tailors your resume and cover letter in your own template, and fills out the forms. You decide when to submit.
         </p>
         <div id="download" className="mt-7 scroll-mt-4">
-          <p className="mb-3 font-bold">Download for desktop</p>
-          <DownloadButtons release={release} size="lg" />
+          <div className="touch-hidden">
+            <p className="mb-3 font-bold">Download for desktop</p>
+            <DownloadButtons release={release} size="lg" />
+          </div>
+          <div className="touch-only"><SendToComputer /></div>
         </div>
       </div>
       <img

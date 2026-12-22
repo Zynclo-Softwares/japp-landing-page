@@ -40,7 +40,7 @@ export default function FaqSection() {
   const [open, setOpen] = useState(null);
 
   return (
-    <section aria-labelledby="faq-heading" className="border-t border-border bg-card py-16 md:py-24">
+    <section aria-labelledby="faq-heading" className="border-t border-border bg-card py-12 md:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         <p className="mb-3 text-center text-sm font-semibold text-[var(--accent-ink)]">FAQ</p>
         <h2 id="faq-heading" className="mb-10 text-balance text-center text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -70,8 +70,8 @@ export default function FaqSection() {
                 id={`faq-answer-${i}`}
                 role="region"
                 aria-labelledby={`faq-question-${i}`}
-                // React 18 needs a string for inert; it keeps closed answers out of tab order and screen readers.
-                inert={open === i ? undefined : ''}
+                // Keeps closed answers out of tab order and screen readers. Spread because React 18 types lack inert.
+                {...(open === i ? {} : { inert: '' })}
                 className="faq-answer grid leading-relaxed text-foreground/75"
                 data-open={open === i || undefined}
               >

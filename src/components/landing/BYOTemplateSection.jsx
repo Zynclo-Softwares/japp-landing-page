@@ -11,7 +11,7 @@ function Templates3D() {
   return (
     <ul aria-label="Example templates" className="mx-auto grid w-full max-w-lg grid-cols-2 gap-5 px-2 min-[480px]:grid-cols-3">
       {templateStyles.map(({ label, bg, text, accent, lines }) => (
-        <li key={label} className="group [perspective:600px] odd:[--tilt:-14deg] even:[--tilt:14deg] min-[480px]:[&:nth-child(3n+1)]:[--tilt:-16deg] min-[480px]:[&:nth-child(3n+2)]:[--tilt:0deg] min-[480px]:[&:nth-child(3n)]:[--tilt:16deg]">
+        <li key={label} className="group max-[479px]:[&:nth-child(n+5)]:hidden [perspective:600px] odd:[--tilt:-14deg] even:[--tilt:14deg] min-[480px]:[&:nth-child(3n+1)]:[--tilt:-16deg] min-[480px]:[&:nth-child(3n+2)]:[--tilt:0deg] min-[480px]:[&:nth-child(3n)]:[--tilt:16deg]">
           <div
             className="flex aspect-[4/5] w-full flex-col rounded-lg p-3 shadow-lg ring-1 ring-black/5 [transform:rotateY(var(--tilt))_rotateX(6deg)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:[transform:translateZ(24px)] sm:p-4"
             style={{ background: bg, color: text }}
@@ -32,7 +32,7 @@ function Templates3D() {
 
 export default function BYOTemplateSection() {
   return (
-    <section id="features" className="px-5 py-16 md:px-8 md:py-24">
+    <section id="features" className="px-5 py-12 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-xl items-center gap-10 lg:max-w-6xl lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">Your look. Our brains.</p>

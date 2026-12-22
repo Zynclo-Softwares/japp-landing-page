@@ -1,6 +1,6 @@
 export default function JobTrackerSection({ theme = 'light' }) {
   return (
-    <section className="bg-muted/60 py-16 md:py-24">
+    <section className="hidden bg-muted/60 py-24 md:block">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <p className="mb-3 text-center text-sm font-bold text-[var(--accent-ink)]">
           Smart job tracker

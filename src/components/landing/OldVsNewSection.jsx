@@ -5,7 +5,7 @@ export default function OldVsNewSection({ theme = 'light' }) {
   const width = theme === 'dark' ? 959 : 948;
 
   return (
-    <section className="border-t py-16 md:py-24">
+    <section className="hidden border-t py-24 md:block">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <p className="mb-3 text-center text-sm font-bold text-[var(--accent-ink)]">
           The copy-paste dance is over

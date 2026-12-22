@@ -225,19 +225,21 @@
   60% { transform: scale(0.96, 1.05); }
 }
 
-/* Squishy download buttons: a thick bottom edge that compresses when pressed. */
-.download-link {
+/* Squishy buttons: a thick bottom edge that compresses when pressed. */
+.squishy {
   --edge: hsl(var(--foreground) / 0.22);
   box-shadow: 0 5px 0 var(--edge), 0 10px 18px -10px rgb(0 0 0 / 0.45);
   transform: translateY(0);
 }
-.download-link.bg-primary { --edge: #c98a00; }
+.squishy.bg-primary { --edge: #c98a00; }
 @media (prefers-reduced-motion: no-preference) {
-  .download-link { transition: transform 450ms cubic-bezier(.3, 1.8, .5, 1), box-shadow 450ms cubic-bezier(.3, 1.8, .5, 1), border-color 150ms; }
-  .download-link:hover { transform: translateY(-2px) scale(1.03, 0.98); box-shadow: 0 7px 0 var(--edge), 0 14px 22px -10px rgb(0 0 0 / 0.45); }
-  .download-link:active { transform: translateY(4px) scale(1.06, 0.9); box-shadow: 0 1px 0 var(--edge), 0 4px 8px -6px rgb(0 0 0 / 0.4); transition-duration: 90ms; }
+  .squishy { transition: transform 450ms cubic-bezier(.3, 1.8, .5, 1), box-shadow 450ms cubic-bezier(.3, 1.8, .5, 1), border-color 150ms; }
+  @media (hover: hover) {
+    .squishy:hover { transform: translateY(-2px) scale(1.03, 0.98); box-shadow: 0 7px 0 var(--edge), 0 14px 22px -10px rgb(0 0 0 / 0.45); }
+  }
+  .squishy:active { transform: translateY(4px) scale(1.06, 0.9); box-shadow: 0 1px 0 var(--edge), 0 4px 8px -6px rgb(0 0 0 / 0.4); transition-duration: 90ms; }
 }
-.download-grid[aria-busy="true"] .download-link { box-shadow: none; }
+.download-grid[aria-busy="true"] .squishy { box-shadow: none; }
 
 /* Tilt cards: pointer sets --tilt-x/--tilt-y via useTilt. */
 .tilt {
@@ -297,4 +299,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .faq-answer { transition: grid-template-rows 380ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease; }
   .faq-answer p { transition: translate 380ms cubic-bezier(.2, .8, .2, 1); }
+}
+
+/* Installers only run on computers. Phones and tablets get a send-link action instead,
+   while a narrow desktop window keeps its download buttons. */
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-only { display: block; }
+  .touch-hidden { display: none; }
 }
