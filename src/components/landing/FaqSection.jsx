@@ -70,10 +70,14 @@ export default function FaqSection() {
                 id={`faq-answer-${i}`}
                 role="region"
                 aria-labelledby={`faq-question-${i}`}
-                hidden={open !== i}
-                className="pb-5 pl-8 leading-relaxed text-foreground/75"
+                // React 18 needs a string for inert; it keeps closed answers out of tab order and screen readers.
+                inert={open === i ? undefined : ''}
+                className="faq-answer grid leading-relaxed text-foreground/75"
+                data-open={open === i || undefined}
               >
-                <p>{a}</p>
+                <div className="overflow-hidden">
+                  <p className="pb-5 pl-8">{a}</p>
+                </div>
               </div>
             </div>
           ))}

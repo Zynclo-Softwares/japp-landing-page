@@ -288,3 +288,13 @@
   93.75%{ transform: scaleX(0.981); }
   100%  { transform: scaleX(1); }
 }
+
+/* FAQ answers glide open by animating the grid row from 0fr to its content height. */
+.faq-answer { grid-template-rows: 0fr; opacity: 0; }
+.faq-answer[data-open] { grid-template-rows: 1fr; opacity: 1; }
+.faq-answer p { translate: 0 -0.5rem; }
+.faq-answer[data-open] p { translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq-answer { transition: grid-template-rows 380ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease; }
+  .faq-answer p { transition: translate 380ms cubic-bezier(.2, .8, .2, 1); }
+}
