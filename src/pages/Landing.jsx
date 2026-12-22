@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import useStartAtTop from './useStartAtTop.js';
+import { useLayoutEffect, useState } from 'react';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
 import DemoVideoSection from '../components/landing/DemoVideoSection.jsx';
@@ -20,7 +19,12 @@ export default function Landing() {
   const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const release = useLatestRelease();
 
-  useStartAtTop();
+  // Sections only exist once React renders, so shared links like /#pricing need a nudge.
+  useLayoutEffect(() => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
