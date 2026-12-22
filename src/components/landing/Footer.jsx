@@ -1,113 +1,69 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function Footer() {
+export default function Footer({ theme }) {
   const [easterEgg, setEasterEgg] = useState(false);
   const [toast, setToast] = useState(false);
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains('dark')
-  );
 
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, { attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const showToast = (e) => {
-    e.preventDefault();
-    setToast(true);
-    setTimeout(() => setToast(false), 3500);
-  };
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(false), 3500);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   return (
-    <>
-    <footer className="border-t border-border py-12">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          {/* Wordmark */}
-          <div className="flex items-center gap-2 font-black text-base tracking-tight text-foreground">
+    <footer className="border-t py-12">
+      <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div className="flex items-center gap-2 font-black tracking-tight">
             <img
-              src={isDark
-                ? "/images/just-apply-icon.svg"
-                : "/images/just-apply-icon-knockout.svg"}
-              alt="Just Apply logo"
-              className="w-6 h-6 object-contain"
+              src={theme === 'dark' ? '/images/just-apply-icon.svg' : '/images/just-apply-icon-knockout.svg'}
+              alt="" width="28" height="28"
             />
             Just Apply
           </div>
-
-          {/* Links */}
-          <div className="flex flex-wrap gap-6 text-sm text-muted-foreground font-medium">
-            {[
-              { label: 'Privacy', href: '#', comingSoon: true },
-              { label: 'Terms', href: '#', comingSoon: true },
-              { label: 'Contact', href: 'https://zynclo.com/#support', comingSoon: false },
-            ].map(({ label, href, comingSoon }) => (
-              <a
-                key={label}
-                href={href}
-                onClick={comingSoon ? showToast : undefined}
-                target={!comingSoon && href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
-              >
+          <div className="flex flex-wrap items-center gap-6 text-sm font-semibold text-muted-foreground">
+            {['Privacy', 'Terms'].map(label => (
+              <button key={label} type="button" onClick={() => setToast(true)} className="py-2 hover:text-foreground">
                 {label}
-              </a>
+              </button>
             ))}
+            <a href="https://zynclo.com/#support" target="_blank" rel="noopener noreferrer" className="py-2 hover:text-foreground">
+              Contact
+            </a>
           </div>
-
-          {/* Build badge */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground font-mono">
-              v0.10 · Beta
-            </span>
-            {/* Easter egg dot */}
+          <div className="flex items-center text-sm text-muted-foreground">
+            v0.10 · Beta
             <button
-              onClick={() => setEasterEgg(!easterEgg)}
-              className="w-2 h-2 rounded-full transition-all duration-200 hover:scale-150 focus-visible:ring-2"
-              style={{ background: easterEgg ? 'var(--primary)' : 'oklch(var(--border))' }}
-              aria-label="Toggle dev info"
-              title="..."
-            />
+              type="button" onClick={() => setEasterEgg(!easterEgg)}
+              aria-label="Toggle dev info" aria-expanded={easterEgg}
+              className="group grid size-9 place-items-center rounded-full"
+            >
+              <span className={`size-2 rounded-full group-hover:bg-primary ${easterEgg ? 'bg-primary' : 'bg-muted-foreground'}`} />
+            </button>
           </div>
         </div>
-
-        {/* Easter egg panel */}
         {easterEgg && (
-          <div
-            className="mt-4 p-4 rounded-xl border border-border text-xs font-mono text-muted-foreground"
-            style={{ background: 'oklch(var(--muted))' }}
-          >
-            <p>build: <span style={{ color: 'var(--primary)' }}>a3f2b1c</span></p>
+          <div className="mt-4 rounded-xl border bg-muted p-4 font-mono text-xs text-muted-foreground">
+            <p>build: <span className="text-[var(--accent-ink)]">a3f2b1c</span></p>
             <p>env: production</p>
             <p>uptime: just getting started</p>
           </div>
         )}
-
-        <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <div>
-            <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} Just Apply by <a href="https://zynclo.com" target="_blank" rel="noopener noreferrer" className="transition-colors" style={{ color: '#7c3aed' }}>Zynclo</a>. All rights reserved.
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              <a href="mailto:support@zynclo.com" className="transition-colors" style={{ color: '#2563eb' }}>support@zynclo.com</a>
-            </p>
-          </div>
+        <div className="mt-8 flex flex-col justify-between gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} Just Apply by{' '}
+            <a href="https://zynclo.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2 hover:text-foreground">Zynclo</a>. All rights reserved.
+          </p>
+          <a href="mailto:support@zynclo.com" className="font-bold underline underline-offset-2 hover:text-foreground">support@zynclo.com</a>
         </div>
       </div>
+      <div role="status">
+        {toast && (
+          <p className="fixed bottom-6 right-6 z-50 rounded-xl border bg-card px-5 py-3.5 text-sm font-semibold shadow-xl">
+            🎉🫡 Yet to be announced
+          </p>
+        )}
+      </div>
     </footer>
-
-      {/* Toast */}
-      {toast && (
-        <div
-          className="fixed bottom-6 right-6 z-[999] px-5 py-3.5 rounded-2xl shadow-xl text-sm font-semibold text-foreground flex items-center gap-2 border border-border"
-          style={{ background: 'var(--card)', boxShadow: '0 8px 32px -4px rgba(0,0,0,0.18)' }}
-        >
-          <span className="text-lg">🎉🫡</span> Yet to be announced
-        </div>
-      )}
-    </>
   );
 }

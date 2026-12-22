@@ -2,10 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,400&display=swap');
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('/fonts/nunito-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
 
 @layer base {
   :root {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
     /* HSL values for Tailwind utility classes */
     --background: 0 0% 100%;
     --foreground: 0 0% 9%;
@@ -16,7 +24,7 @@
     --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 9%;
     --muted: 0 0% 97%;
-    --muted-foreground: 0 0% 45%;
+    --muted-foreground: 0 0% 36%;
     --accent: 0 0% 96%;
     --accent-foreground: 0 0% 9%;
     --destructive: 0 84% 60%;
@@ -26,14 +34,16 @@
     --ring: 43 95% 60%;
     --radius: 0.625rem;
 
-    /* Semantic direct-use color tokens (OKLCH) */
-    --primary: oklch(0.852 0.199 91.936);
-    --primary-foreground: oklch(0.421 0.095 57.708);
+    /* Amber fills need dark ink. Amber text needs a darker shade on paper. */
+    --primary: #ffbf27;
+    --primary-foreground: #291900;
+    --accent-ink: #895000;
     --amber-glow: oklch(0.852 0.199 91.936 / 0.45);
     --amber-subtle: oklch(0.852 0.199 91.936 / 0.08);
   }
 
   .dark {
+    color-scheme: dark;
     --background: 0 0% 9%;
     --foreground: 0 0% 98%;
     --card: 0 0% 13%;
@@ -43,7 +53,7 @@
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
+    --muted-foreground: 0 0% 72%;
     --accent: 0 0% 15%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62% 31%;
@@ -52,8 +62,7 @@
     --input: 0 0% 18%;
     --ring: 43 90% 56%;
 
-    --primary: oklch(0.795 0.184 86.047);
-    --primary-foreground: oklch(0.421 0.095 57.708);
+    --accent-ink: var(--primary);
   }
 }
 
@@ -64,12 +73,21 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-ink);
+    outline-offset: 4px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
   ::selection {
-    background: oklch(0.852 0.199 91.936);
-    color: oklch(0.421 0.095 57.708);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 

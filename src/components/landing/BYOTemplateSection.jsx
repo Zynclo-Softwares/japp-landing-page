@@ -32,7 +32,7 @@ function Templates3D() {
 
 export default function BYOTemplateSection() {
   return (
-    <section className="px-5 py-16 md:px-8 md:py-24">
+    <section id="features" className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-xl items-center gap-10 lg:max-w-6xl lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">Your look. Our brains.</p>

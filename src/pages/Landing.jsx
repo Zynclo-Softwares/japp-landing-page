@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import NoiseOverlay from '../components/landing/NoiseOverlay.jsx';
+import { useState } from 'react';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
 import OldVsNewSection from '../components/landing/OldVsNewSection.jsx';
@@ -14,29 +13,21 @@ import FaqSection from '../components/landing/FaqSection.jsx';
 import Footer from '../components/landing/Footer.jsx';
 
 export default function Landing() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('japp-theme') || 'dark';
-    }
-    return 'light';
-  });
+  // The head script sets this before paint so only the correct images are requested.
+  const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('japp-theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', next);
+    setTheme(next);
+    try {
+      localStorage.setItem('japp-theme', next);
+    } catch { /* Keep the in-page toggle usable when storage is blocked. */ }
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <NoiseOverlay />
-
       {/* Skip to content */}
       <a
         href="#main-content"
@@ -45,70 +36,22 @@ export default function Landing() {
       >
         Skip to content
       </a>
-
-
       <Nav theme={theme} toggleTheme={toggleTheme} />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <HeroSection />
-
-        {/* Section divider */}
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
-        <OldVsNewSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
+        <OldVsNewSection theme={theme} />
         <ProfileFirstSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
         <BYOTemplateSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
         <CompanyResearchSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
         <ApplyAnywhereSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
-        <JobTrackerSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
+        <JobTrackerSection theme={theme} />
         <HITLSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
         <PricingSection />
-
-        <div className="flex justify-center">
-          <div className="w-2/5 h-px bg-border" />
-        </div>
-
         <FaqSection />
       </main>
 
-      <Footer />
+      <Footer theme={theme} />
     </div>
   );
 }

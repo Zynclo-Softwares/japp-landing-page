@@ -1,23 +1,17 @@
 export default function JobTrackerSection({ theme = 'light' }) {
   return (
-    <section className="py-24 lg:py-32 bg-muted/30">
+    <section className="bg-muted/40 py-16 md:py-24">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-4 text-center">
+        <p className="mb-3 text-center text-sm font-bold text-[var(--accent-ink)]">
           Smart job tracker
         </p>
-        <h2
-          className="font-black tracking-[-0.025em] text-center text-foreground mb-4"
-          style={{ fontSize: 'clamp(28px, 4vw, 44px)', lineHeight: '1.1' }}
-        >
+        <h2 className="mb-4 text-center text-3xl font-bold tracking-tight md:text-5xl">
           Not a spreadsheet.
           <br />
           A structured memory of every application.
         </h2>
-        <p
-          className="text-center text-foreground/60 max-w-lg mx-auto mb-14"
-          style={{ fontSize: '18px', lineHeight: '1.5' }}
-        >
-          Every entry, every artifact, every outcome — organized automatically.
+        <p className="mx-auto mb-10 max-w-lg text-center text-lg leading-relaxed text-foreground/75">
+          Find the job post, resume and cover letter for any application in one place.
         </p>
 
         <div className="flex justify-center">
@@ -25,7 +19,7 @@ export default function JobTrackerSection({ theme = 'light' }) {
             src={`/images/job-tracker-${theme}.webp`}
             width={1024}
             height={theme === 'dark' ? 633 : 632}
-            alt="Job Tracker Dashboard"
+            alt="Just Apply job tracker with saved applications and their current status"
             className="w-full rounded-2xl shadow-2xl"
             style={{ maxWidth: 860, objectFit: 'cover' }}
             loading="lazy"

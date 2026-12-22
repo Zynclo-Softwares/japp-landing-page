@@ -23,7 +23,7 @@ const steps = [
 
 export default function ProfileFirstSection() {
   return (
-    <section className="bg-muted/40 px-5 py-16 md:py-24">
+    <section id="how-it-works" className="bg-muted/40 px-5 py-16 md:py-24">
       <header className="mb-10 text-center">
         <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">How it works</p>
         <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight md:text-5xl">

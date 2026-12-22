@@ -1,76 +1,48 @@
-import { useState, useEffect } from 'react';
-import { Sun, Moon, PlayCircle } from 'lucide-react';
+import { Moon, PlayCircle, Sun } from 'lucide-react';
 
-const VIDEO_URL = 'https://youtu.be/kmzKrYFHxV8';
+const links = [
+  ['How it works', '#how-it-works'],
+  ['Features', '#features'],
+  ['Pricing', '#pricing'],
+];
 
 export default function Nav({ theme, toggleTheme }) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+  const dark = theme === 'dark';
   return (
-    <nav
-      className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-background/90 backdrop-blur-md border-b border-border shadow-[0_1px_0_0_var(--border)]'
-          : 'bg-background/60 backdrop-blur-sm'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 flex items-center justify-between h-14">
-        {/* Wordmark */}
-        <a href="#" className="flex items-center gap-2 font-black text-lg tracking-tight text-foreground">
+    <nav aria-label="Main" className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex min-h-16 max-w-[78rem] items-center justify-between gap-2 px-5 sm:px-8 md:min-h-[4.5rem]">
+        <a href="#" className="flex items-center gap-2 rounded-lg text-lg font-black tracking-tight sm:text-xl">
           <img
-            src={theme === 'dark'
-              ? "/images/just-apply-icon.svg"
-              : "/images/just-apply-icon-knockout.svg"}
-            alt="Just Apply logo"
-            className="w-7 h-7 object-contain"
+            src={dark ? '/images/just-apply-icon.svg' : '/images/just-apply-icon-knockout.svg'}
+            width="34" height="34" alt=""
           />
           Just Apply
         </a>
-
-        {/* Links */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-foreground/60">
-          {['How it works', 'Features', 'Pricing'].map((l) => (
-            <a
-              key={l}
-              href={`#${l.toLowerCase().replace(/\s+/g, '-')}`}
-              className="hover:text-foreground transition-colors relative group"
-            >
-              {l}
-              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-foreground group-hover:w-full transition-all duration-200" />
+        <div className="hidden items-center gap-8 text-sm font-bold text-foreground/75 md:flex">
+          {links.map(([name, href]) => (
+            <a key={href} href={href} className="rounded-sm py-3 transition-colors hover:text-[var(--accent-ink)]">
+              {name}
             </a>
           ))}
         </div>
-
-        {/* Right */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-3">
           <button
+            type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-            aria-label="Toggle theme"
+            className="grid size-11 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {dark ? <Sun aria-hidden="true" size={19} /> : <Moon aria-hidden="true" size={19} />}
           </button>
-
           <a
-            href={VIDEO_URL}
+            href="https://youtu.be/kmzKrYFHxV8"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-all duration-180 hover:opacity-90"
-            style={{
-              background: '#FF0000',
-              color: '#fff',
-              boxShadow: '0 4px 20px -4px oklch(0.55 0.24 27 / 0.45)',
-            }}
-            onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 32px -4px oklch(0.55 0.24 27 / 0.65)'}
-            onMouseLeave={e => e.currentTarget.style.boxShadow = '0 4px 20px -4px oklch(0.55 0.24 27 / 0.45)'}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-foreground/20 px-2.5 text-sm font-bold transition-colors hover:bg-muted sm:px-4"
           >
-            <PlayCircle size={15} /> Watch Preview
+            <PlayCircle aria-hidden="true" size={18} className="text-[var(--accent-ink)]" />
+            <span className="sm:hidden">Preview</span>
+            <span className="hidden sm:inline">Watch preview</span>
           </a>
         </div>
       </div>

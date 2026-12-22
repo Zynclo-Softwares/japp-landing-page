@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Match the landing page's default before the first paint, even without storage.
+      (() => {
+        let theme = 'dark';
+        try {
+          if (localStorage.getItem('japp-theme') === 'light') theme = 'light';
+        } catch { /* Storage can be disabled. */ }
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.querySelector('meta[name="color-scheme"]').content = theme;
+      })();
+    </script>
+    <link rel="preload" href="/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#F5C800" />
 
     <!-- Primary Meta Tags -->
@@ -37,9 +50,7 @@
     <meta name="twitter:description" content="Semi-autonomous AI job application studio. Auto-fill, tailored resumes, company research, and tracking — all in your own template. Download for macOS, Windows and Linux." />
     <meta name="twitter:image" content="https://just-apply.zynclo.com/images/just-apply-logo.png" />
 
-    <!-- Preconnect to font hosts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://just-apply-app.zynclo.com" crossorigin />
 
     <!-- Structured Data: Organization -->
     <script type="application/ld+json">
@@ -149,8 +160,11 @@
     <script>
       // GitHub Pages SPA redirect handler
       (function() {
-        var redirect = sessionStorage.redirect;
-        delete sessionStorage.redirect;
+        let redirect;
+        try {
+          redirect = sessionStorage.getItem('redirect');
+          sessionStorage.removeItem('redirect');
+        } catch { return; }
         if (redirect && redirect !== location.href) {
           history.replaceState(null, null, redirect);
         }
