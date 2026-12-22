@@ -40,43 +40,41 @@ export default function FaqSection() {
   const [open, setOpen] = useState(null);
 
   return (
-    <section className="py-24 lg:py-32 border-t border-border bg-muted/20">
-      <div className="max-w-2xl mx-auto px-6 lg:px-8">
-        <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-4 text-center">
-          FAQ
-        </p>
-        <h2
-          className="font-black tracking-[-0.025em] text-center text-foreground mb-12"
-          style={{ fontSize: 'clamp(28px, 4vw, 40px)', lineHeight: '1.1' }}
-        >
+    <section aria-labelledby="faq-heading" className="border-t border-border bg-card py-16 md:py-24">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
+        <p className="mb-3 text-center text-sm font-semibold text-[var(--accent-ink)]">FAQ</p>
+        <h2 id="faq-heading" className="mb-10 text-balance text-center text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           Common questions.
         </h2>
-
-        <div className="space-y-2">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-border overflow-hidden"
-              style={{ background: 'var(--card)' }}
-            >
-              <button
-                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-muted/50 transition-colors"
-                onClick={() => setOpen(open === i ? null : i)}
-                aria-expanded={open === i}
+        <div className="divide-y divide-border border-y border-border">
+          {faqs.map(({ q, a }, i) => (
+            <div key={q}>
+              <h3>
+                <button
+                  type="button"
+                  id={`faq-question-${i}`}
+                  aria-controls={`faq-answer-${i}`}
+                  aria-expanded={open === i}
+                  onClick={() => setOpen(open === i ? null : i)}
+                  className="group flex w-full items-center gap-3 rounded-sm py-5 text-left font-semibold hover:text-[var(--accent-ink)] sm:text-lg"
+                >
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={20}
+                    className="shrink-0 text-[var(--accent-ink)] group-aria-expanded:rotate-180 motion-safe:transition-transform"
+                  />
+                  {q}
+                </button>
+              </h3>
+              <div
+                id={`faq-answer-${i}`}
+                role="region"
+                aria-labelledby={`faq-question-${i}`}
+                hidden={open !== i}
+                className="pb-5 pl-8 leading-relaxed text-foreground/75"
               >
-                <span className="text-sm font-semibold text-foreground pr-4">{faq.q}</span>
-                <ChevronDown
-                  size={16}
-                  className="flex-shrink-0 text-muted-foreground transition-transform duration-200"
-                  style={{ transform: open === i ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                />
-              </button>
-              {open === i && (
-                <div className="px-5 pb-4">
-                  <div className="h-px bg-border mb-4" />
-                  <p className="text-sm text-foreground/70 leading-relaxed">{faq.a}</p>
-                </div>
-              )}
+                <p>{a}</p>
+              </div>
             </div>
           ))}
         </div>

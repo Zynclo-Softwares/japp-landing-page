@@ -7,57 +7,25 @@ const creditPacks = [
 
 export default function PricingSection() {
   return (
-    <section className="py-24 lg:py-32 border-t border-border" id="pricing">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-4 text-center">
-          Pricing
-        </p>
-        <h2
-          className="font-black tracking-[-0.025em] text-center text-foreground mb-4"
-          style={{ fontSize: 'clamp(28px, 4vw, 44px)', lineHeight: '1.1' }}
-        >
+    <section className="border-t border-border py-16 md:py-24" id="pricing">
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <p className="mb-3 text-center text-sm font-semibold text-[var(--accent-ink)]">Pricing</p>
+        <h2 className="text-balance text-center text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           Simple, honest pricing.
         </h2>
-        <p
-          className="text-center text-foreground/60 max-w-sm mx-auto mb-16"
-          style={{ fontSize: '17px', lineHeight: '1.5' }}
-        >
-          Subscribe for monthly credits — or buy packs anytime. Subscribers always pay less.
+        <p className="mx-auto mt-4 max-w-md text-pretty text-center leading-relaxed text-foreground/75 sm:text-lg">
+          Subscribe for monthly credits or buy packs anytime. Subscribers always pay less.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start max-w-3xl mx-auto">
-
-          {/* Subscription card */}
-          <div
-            className="relative rounded-2xl border p-8"
-            style={{
-              background: 'oklch(0.852 0.199 91.936 / 0.06)',
-              borderColor: 'oklch(0.852 0.199 91.936 / 0.4)',
-              boxShadow: '0 8px 40px -8px oklch(0.852 0.199 91.936 / 0.25)',
-            }}
-          >
-            <div
-              className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-black tracking-wide whitespace-nowrap"
-              style={{ background: 'var(--primary)', color: 'var(--primary-foreground)' }}
-            >
-              Monthly plan
-            </div>
-            <p className="text-sm font-bold text-foreground mb-1">Just Apply Pro</p>
-            <div className="flex items-baseline gap-1 mb-1">
-              <span className="text-4xl font-black tracking-[-0.03em]" style={{ color: 'var(--primary)' }}>
-                $19.99
-              </span>
-              <span className="text-sm text-muted-foreground font-medium">/month</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-4"
-              style={{ background: 'oklch(0.852 0.199 91.936 / 0.15)', color: 'var(--primary)' }}>
-              Includes 1,400 credits / month
-            </div>
-            <p className="text-sm text-muted-foreground mb-6 leading-snug">
-              Full access to Just Apply + 20% off all credit packs. Cancel anytime.
+        <div className="mx-auto mt-10 grid max-w-lg gap-6 md:max-w-none md:grid-cols-2">
+          <div className="rounded-2xl border border-primary bg-card p-4 sm:p-6 lg:p-8">
+            <p className="text-sm font-semibold text-[var(--accent-ink)]">Monthly plan</p>
+            <h3 className="mt-2 text-2xl font-bold">Just Apply Pro</h3>
+            <p className="my-4 text-muted-foreground">
+              <span className="text-4xl font-bold tracking-tight text-foreground">$19.99</span> /month
             </p>
-
-            <div className="space-y-2.5 mb-8">
+            <p className="leading-relaxed text-muted-foreground">Full access to Just Apply. Cancel anytime.</p>
+            <ul className="my-6 list-disc space-y-2 pl-5 text-foreground/75 marker:text-[var(--accent-ink)]">
               {[
                 '1,400 credits worth of applications / month',
                 '20% off all credit top-up packs',
@@ -66,69 +34,47 @@ export default function PricingSection() {
                 'Deep company research',
                 'Smart job tracker + analytics',
                 'Human-in-the-loop review',
-              ].map((f) => (
-                <div key={f} className="flex items-start gap-2 text-sm text-foreground/70 font-medium">
-                  <span className="mt-0.5 flex-shrink-0 text-xs font-black" style={{ color: 'var(--primary)' }}>→</span>
-                  {f}
-                </div>
+              ].map((feature) => (
+                <li key={feature}>{feature}</li>
               ))}
-            </div>
-
+            </ul>
             <a
-              href="#main-content"
-              className="block w-full text-center py-2.5 rounded-xl text-sm font-bold transition-all duration-180 hover:scale-[1.02] active:scale-[0.98]"
-              style={{ background: 'var(--primary)', color: 'var(--primary-foreground)', boxShadow: '0 4px 20px -4px oklch(0.852 0.199 91.936 / 0.4)' }}
+              href="#download"
+              className="block rounded-xl bg-primary px-2 py-3 text-center font-bold text-primary-foreground hover:underline"
             >
               Download Just Apply
             </a>
           </div>
 
-          {/* Credit packs card */}
-          <div
-            className="rounded-2xl border p-8"
-            style={{ background: 'var(--card)', borderColor: 'hsl(var(--border))' }}
-          >
-            <p className="text-sm font-bold text-foreground mb-1">Credit Packs</p>
-            <p className="text-sm text-muted-foreground mb-1">Available to everyone</p>
-            <p className="text-xs text-muted-foreground/70 mb-6 leading-snug">
-              No subscription needed. Every account can pick its model; subscribers get 20% off every pack at checkout.
+          <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 lg:p-8">
+            <p className="text-sm font-semibold text-[var(--accent-ink)]">Available to everyone</p>
+            <h3 id="credit-packs" className="mt-2 text-2xl font-bold">Credit packs</h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              No subscription needed. Every account can pick its model. Just Apply Pro subscribers get 20% off every pack at checkout.
             </p>
-
-            <div className="space-y-3 mb-6">
-              {creditPacks.map(({ label, credits, subPrice, fullPrice }) => (
-                <div
-                  key={label}
-                  className="flex items-center justify-between rounded-xl px-4 py-3 border"
-                  style={{ borderColor: 'hsl(var(--border))', background: 'hsl(var(--muted))' }}
-                >
-                  <div>
-                    <p className="text-sm font-bold text-foreground">{label}</p>
-                    <p className="text-xs text-muted-foreground">{credits}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-black" style={{ color: 'var(--primary)' }}>
-                      {subPrice}
-                      <span className="text-[10px] font-bold ml-1 opacity-70">sub</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground line-through">{fullPrice}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className="flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold"
-              style={{ background: 'oklch(0.852 0.199 91.936 / 0.08)', color: 'var(--primary)' }}
-            >
-              <span className="text-base">✦</span>
-              Subscribers save 20% on every pack
-            </div>
-
-            <p className="text-xs text-muted-foreground text-center mt-4">
-              Credits never expire
-            </p>
+            <table aria-labelledby="credit-packs" className="my-6 w-full text-right text-sm tabular-nums sm:text-base">
+              <thead className="text-muted-foreground">
+                <tr>
+                  <th scope="col" className="pb-3 text-left font-medium">Pack</th>
+                  <th scope="col" className="pb-3 font-medium">Regular</th>
+                  <th scope="col" className="pb-3 font-medium">Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                {creditPacks.map(({ label, credits, subPrice, fullPrice }) => (
+                  <tr key={label} className="border-y border-border">
+                    <th scope="row" className="py-4 text-left">
+                      {label}
+                      <span className="block font-normal text-muted-foreground">{credits}</span>
+                    </th>
+                    <td>{fullPrice}</td>
+                    <td className="pl-2 font-bold text-[var(--accent-ink)]">{subPrice}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="font-semibold">Credits never expire.</p>
           </div>
-
         </div>
       </div>
     </section>
