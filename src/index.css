@@ -47,7 +47,7 @@
     color-scheme: dark;
     --background: 0 0% 9%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 13%;
+    --card: 0 0% 15.5%;
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 13%;
     --popover-foreground: 0 0% 98%;
@@ -59,14 +59,14 @@
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
     --ring: 43 90% 56%;
 
     --accent-ink: var(--primary);
     --connector: var(--primary);
     --amber-subtle: oklch(0.852 0.199 91.936 / 0.1);
-    --card-edge: none;
+    --card-edge: 0 0 0 1px hsl(0 0% 100% / 0.1), 0 12px 32px -16px hsl(0 0% 0% / 0.6);
   }
 }
 
