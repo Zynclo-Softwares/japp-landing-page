@@ -1,3 +1,4 @@
+import useTilt from './useTilt.js';
 const steps = [
   {
     title: 'Build your profile once.',
@@ -22,6 +23,7 @@ const steps = [
 ];
 
 export default function ProfileFirstSection() {
+  const tilt = useTilt(6);
   return (
     <section id="how-it-works" className="bg-muted/60 px-5 py-16 md:py-24">
       <header className="mb-10 text-center">
@@ -33,8 +35,8 @@ export default function ProfileFirstSection() {
       <ol className="mx-auto max-w-xl space-y-4 md:max-w-4xl md:space-y-0">
         {steps.map(({ title, desc }, index) => (
           <li key={title} className="relative md:w-1/2 md:odd:pr-5 md:odd:text-right md:even:ml-auto md:even:pl-5">
-            <div className="surface-card rounded-2xl bg-card p-5 md:p-6">
-              <span aria-hidden="true" className="text-2xl font-extrabold text-[var(--accent-ink)]">
+            <div {...tilt} className="surface-card tilt step-card rounded-2xl bg-card p-5 md:p-6">
+              <span aria-hidden="true" className="step-num text-2xl font-extrabold text-[var(--accent-ink)]">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <h3 className="mb-1 mt-2 text-xl font-bold">{title}</h3>

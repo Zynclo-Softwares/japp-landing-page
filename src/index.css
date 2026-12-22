@@ -193,3 +193,98 @@
   .download-note { flex-direction: row; justify-content: center; }
   .download-note span + span::before { content: '·'; margin: 0 0.25rem; }
 }
+
+/* ---------- Playful 3D details (all honor reduced motion) ---------- */
+
+/* Inflated "20×": glossy amber with a stacked rim so it reads like a balloon. */
+.balloon {
+  display: inline-block;
+  color: var(--primary);
+  background: radial-gradient(120% 90% at 30% 18%, #fff6c9 0%, #ffd34d 22%, #ffbf27 48%, #e89a00 78%, #b86f00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.012em #c98400;
+  filter:
+    drop-shadow(0 0.02em 0 #d48900)
+    drop-shadow(0 0.04em 0 #b06d00)
+    drop-shadow(0 0.09em 0.06em rgb(80 45 0 / 0.35));
+  transform-origin: 50% 90%;
+}
+.dark .balloon { filter: drop-shadow(0 0.02em 0 #d48900) drop-shadow(0 0.04em 0 #8a5400) drop-shadow(0 0.1em 0.08em rgb(0 0 0 / 0.55)); }
+@media (prefers-reduced-motion: no-preference) {
+  .balloon { animation: balloon-bob 5s ease-in-out infinite; }
+  .balloon:hover { animation: balloon-squeeze 600ms cubic-bezier(.3, 1.6, .5, 1); }
+}
+@keyframes balloon-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-0.04em) rotate(1deg); }
+}
+@keyframes balloon-squeeze {
+  30% { transform: scale(1.08, 0.9); }
+  60% { transform: scale(0.96, 1.05); }
+}
+
+/* Squishy download buttons: a thick bottom edge that compresses when pressed. */
+.download-link {
+  --edge: hsl(var(--foreground) / 0.22);
+  box-shadow: 0 5px 0 var(--edge), 0 10px 18px -10px rgb(0 0 0 / 0.45);
+  transform: translateY(0);
+}
+.download-link.bg-primary { --edge: #c98a00; }
+@media (prefers-reduced-motion: no-preference) {
+  .download-link { transition: transform 450ms cubic-bezier(.3, 1.8, .5, 1), box-shadow 450ms cubic-bezier(.3, 1.8, .5, 1), border-color 150ms; }
+  .download-link:hover { transform: translateY(-2px) scale(1.03, 0.98); box-shadow: 0 7px 0 var(--edge), 0 14px 22px -10px rgb(0 0 0 / 0.45); }
+  .download-link:active { transform: translateY(4px) scale(1.06, 0.9); box-shadow: 0 1px 0 var(--edge), 0 4px 8px -6px rgb(0 0 0 / 0.4); transition-duration: 90ms; }
+}
+.download-grid[aria-busy="true"] .download-link { box-shadow: none; }
+
+/* Tilt cards: pointer sets --tilt-x/--tilt-y via useTilt. */
+.tilt {
+  transform: perspective(60rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+  position: relative;
+}
+.tilt::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 0%), rgb(255 255 255 / 0.14), transparent 55%);
+  opacity: 0;
+  transition: opacity 300ms;
+}
+.tilt:hover { transition-duration: 120ms; }
+.tilt:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .step-card:hover { --lift: -6px; }
+  .step-card { translate: 0 var(--lift, 0); transition: transform 500ms cubic-bezier(.2, .8, .2, 1), translate 300ms ease; }
+  .step-card .step-num { display: inline-block; transition: transform 400ms cubic-bezier(.3, 1.8, .5, 1); }
+  .step-card:hover .step-num { transform: scale(1.25) rotate(-6deg); }
+}
+
+/* Globe spinning on its vertical axis: each meridian's width follows sin(longitude). */
+.globe-meridian { transform-box: view-box; transform-origin: 500px 505px; }
+@media (prefers-reduced-motion: no-preference) {
+  .globe-spin .globe-meridian { animation: meridian 18s linear infinite; }
+  .globe-spin:not([data-visible]) .globe-meridian { animation-play-state: paused; }
+}
+@keyframes meridian {
+  0%    { transform: scaleX(-1); }
+  6.25% { transform: scaleX(-0.981); }
+  12.5% { transform: scaleX(-0.924); }
+  18.75%{ transform: scaleX(-0.831); }
+  25%   { transform: scaleX(-0.707); }
+  31.25%{ transform: scaleX(-0.556); }
+  37.5% { transform: scaleX(-0.383); }
+  43.75%{ transform: scaleX(-0.195); }
+  50%   { transform: scaleX(0); }
+  56.25%{ transform: scaleX(0.195); }
+  62.5% { transform: scaleX(0.383); }
+  68.75%{ transform: scaleX(0.556); }
+  75%   { transform: scaleX(0.707); }
+  81.25%{ transform: scaleX(0.831); }
+  87.5% { transform: scaleX(0.924); }
+  93.75%{ transform: scaleX(0.981); }
+  100%  { transform: scaleX(1); }
+}

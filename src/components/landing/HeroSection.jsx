@@ -10,7 +10,7 @@ export default function HeroSection({ release }) {
         </p>
         <h1 id="hero-title" className="hero-title font-bold leading-[1.02] tracking-[-0.045em]">
           Apply to jobs<br />
-          <span className="text-[var(--accent-ink)]">20× faster.</span>
+          <span className="balloon">20×</span> <span className="text-[var(--accent-ink)]">faster.</span>
         </h1>
         <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-foreground/80 sm:text-lg sm:leading-relaxed">
           Build your profile once. Just Apply researches each company, tailors your resume and cover letter in your own template, and fills out the forms. You decide when to submit.

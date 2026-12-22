@@ -1,3 +1,4 @@
+import useTilt from './useTilt.js';
 
 const creditPacks = [
   { label: 'Starter Pack', credits: '400 credits', subPrice: '$4.99', fullPrice: '$6.24' },
@@ -6,6 +7,7 @@ const creditPacks = [
 ];
 
 export default function PricingSection() {
+  const tilt = useTilt(7);
   return (
     <section className="border-t border-border py-16 md:py-24" id="pricing">
       <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
@@ -18,7 +20,7 @@ export default function PricingSection() {
         </p>
 
         <div className="mx-auto mt-10 grid max-w-lg gap-6 md:max-w-none md:grid-cols-2">
-          <div className="rounded-2xl border border-primary bg-card p-4 sm:p-6 lg:p-8">
+          <div {...tilt} className="tilt rounded-2xl border border-primary bg-card p-4 sm:p-6 lg:p-8">
             <p className="text-sm font-semibold text-[var(--accent-ink)]">Monthly plan</p>
             <h3 className="mt-2 text-2xl font-bold">Just Apply Pro</h3>
             <p className="my-4 text-muted-foreground">
@@ -46,7 +48,7 @@ export default function PricingSection() {
             </a>
           </div>
 
-          <div className="surface-card rounded-2xl bg-card p-4 sm:p-6 lg:p-8">
+          <div {...tilt} className="surface-card tilt rounded-2xl bg-card p-4 sm:p-6 lg:p-8">
             <p className="text-sm font-semibold text-[var(--accent-ink)]">Available to everyone</p>
             <h3 id="credit-packs" className="mt-2 text-2xl font-bold">Credit packs</h3>
             <p className="mt-4 leading-relaxed text-muted-foreground">
