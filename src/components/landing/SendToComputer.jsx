@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PlayCircle, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 const SITE = 'just-apply.zynclo.com';
 const URL = `https://${SITE}/`;
@@ -29,19 +29,14 @@ export default function SendToComputer() {
   return (
     <div>
       <p className="mb-3 font-bold">Just Apply runs on your computer</p>
-      <div className="grid gap-3">
         <button
           type="button"
           onClick={sendLink}
-          className="squishy flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-extrabold text-primary-foreground"
+          className="squishy flex w-full min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-extrabold text-primary-foreground"
         >
           <Send aria-hidden="true" size={18} /> Send link to my computer
         </button>
-        <a href="#demo" className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 font-bold">
-          <PlayCircle aria-hidden="true" size={18} className="text-[var(--accent-ink)]" /> Watch how it works
-        </a>
-      </div>
-      <p role="status" className="mt-2 min-h-5 text-center text-sm font-semibold text-muted-foreground">
+      <p role="status" className="mt-3 min-h-5 text-center text-sm font-semibold text-muted-foreground">
         {message || 'Free to install on macOS, Windows and Linux'}
       </p>
     </div>

@@ -13,7 +13,7 @@
 @layer base {
   :root {
     color-scheme: light;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     /* HSL values for Tailwind utility classes */
     --background: 40 33% 99%;
     --foreground: 30 10% 8%;
@@ -307,4 +307,58 @@
 @media (hover: none) and (pointer: coarse) {
   .touch-only { display: block; }
   .touch-hidden { display: none; }
+}
+
+/* The hero fills the first screen below the nav (4rem, or 4.5rem from md, plus its border). */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4rem - 1px);
+  min-height: calc(100svh - 4rem - 1px);
+}
+@media (min-width: 48rem) {
+  .hero { min-height: calc(100vh - 4.5rem - 1px); min-height: calc(100svh - 4.5rem - 1px); }
+}
+
+/* Stacked layout: the artwork takes whatever height is left over. */
+@media (max-width: 63.99rem) {
+  .hero-art { position: relative; flex: 1; }
+  .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: 26rem; margin: auto; object-fit: contain; }
+}
+@media (min-width: 64rem) {
+  .hero-art img { width: 100%; max-height: calc(100svh - 12rem); object-fit: contain; }
+}
+
+/* Short screens: tighten up so the scroll cue still lands above the fold. */
+@media (max-height: 45rem) {
+  .hero .hero-kicker { margin-bottom: 0.75rem; }
+  .hero .hero-lede { margin-top: 1rem; line-height: 1.5; }
+  .hero #download { margin-top: 1.25rem; }
+  .hero .scroll-cue { flex-direction: row; gap: 0.75rem; }
+}
+@media (max-height: 45rem) and (min-width: 64rem) {
+  .hero .hero-title { font-size: 4.25rem; }
+}
+@media (max-height: 45rem) and (max-width: 63.99rem) {
+  .hero-art { display: none; }
+}
+@media (max-height: 40rem) and (max-width: 63.99rem) {
+  .hero .hero-title { font-size: 2.375rem; }
+}
+
+.scroll-mouse { display: flex; justify-content: center; width: 1.625rem; height: 2.5rem; padding-top: 0.4rem; border: 2px solid currentColor; border-radius: 1rem; }
+.scroll-mouse > span { width: 0.375rem; height: 0.625rem; border-radius: 1rem; background: var(--connector); }
+.scroll-chevrons { display: grid; }
+.scroll-chevrons svg + svg { margin-top: -0.8rem; opacity: 0.45; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .scroll-mouse, .scroll-chevrons { animation: cue-bounce 1.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .scroll-mouse > span { animation: cue-wheel 1.8s ease-in-out infinite; }
+}
+@keyframes cue-bounce { 50% { transform: translateY(0.3rem); } }
+@keyframes cue-wheel {
+  0%, 15% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(0.85rem) scaleY(0.6); opacity: 0; }
+  66% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
 }
