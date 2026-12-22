@@ -8,7 +8,7 @@ export default function HeroSection({ release }) {
           <span className="rounded-md bg-[var(--amber-subtle)] px-2 py-1 text-[var(--accent-ink)]">Beta</span>
           AI job application assistant
         </p>
-        <h1 id="hero-title" className="hero-title font-[850] leading-[1.04] tracking-tight">
+        <h1 id="hero-title" className="hero-title font-bold leading-[1.02] tracking-[-0.045em]">
           Apply to jobs<br />
           <span className="text-[var(--accent-ink)]">20× faster.</span>
         </h1>

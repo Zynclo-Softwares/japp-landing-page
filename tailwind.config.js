@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Nunito Sans', 'sans-serif'],
+        sans: ['Geist', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',
