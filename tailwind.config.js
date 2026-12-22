@@ -53,20 +53,10 @@ module.exports = {
       keyframes: {
         'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
         'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
-        orbit: {
-          '0%': { transform: 'rotate(0deg) translateX(140px) rotate(0deg)' },
-          '100%': { transform: 'rotate(360deg) translateX(140px) rotate(-360deg)' },
-        },
-        pulse_glow: {
-          '0%, 100%': { opacity: '0.5' },
-          '50%': { opacity: '0.85' },
-        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'orbit': 'orbit 60s linear infinite',
-        'pulse-glow': 'pulse_glow 6s ease-in-out infinite',
       },
     },
   },

@@ -11,10 +11,12 @@ import HITLSection from '../components/landing/HITLSection.jsx';
 import PricingSection from '../components/landing/PricingSection.jsx';
 import FaqSection from '../components/landing/FaqSection.jsx';
 import Footer from '../components/landing/Footer.jsx';
+import useLatestRelease from '../components/landing/useLatestRelease.js';
 
 export default function Landing() {
   // The head script sets this before paint so only the correct images are requested.
   const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const release = useLatestRelease();
 
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -39,7 +41,7 @@ export default function Landing() {
       <Nav theme={theme} toggleTheme={toggleTheme} />
 
       <main id="main-content" tabIndex={-1}>
-        <HeroSection />
+        <HeroSection release={release} />
         <OldVsNewSection theme={theme} />
         <ProfileFirstSection />
         <BYOTemplateSection />
@@ -51,7 +53,7 @@ export default function Landing() {
         <FaqSection />
       </main>
 
-      <Footer theme={theme} />
+      <Footer theme={theme} version={release.version} />
     </div>
   );
 }

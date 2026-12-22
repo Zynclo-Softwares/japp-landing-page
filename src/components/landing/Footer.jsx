@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Footer({ theme }) {
+export default function Footer({ theme, version }) {
   const [easterEgg, setEasterEgg] = useState(false);
   const [toast, setToast] = useState(false);
 
@@ -32,7 +32,7 @@ export default function Footer({ theme }) {
             </a>
           </div>
           <div className="flex items-center text-sm text-muted-foreground">
-            v0.10 · Beta
+            {version && `v${version} · `}Beta
             <button
               type="button" onClick={() => setEasterEgg(!easterEgg)}
               aria-label="Toggle dev info" aria-expanded={easterEgg}

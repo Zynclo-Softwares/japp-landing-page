@@ -3,9 +3,9 @@ import DownloadButtons from './DownloadButtons.jsx';
 const IMG9_PROMPT =
   'Full-bleed abstract background: a soft amber-to-deep-bronze radial gradient with a faint topographic line pattern overlay. Slight film grain. No subjects. Used as a hero band behind white headline text. 21:9.';
 
-export default function FinalCTASection() {
+export default function FinalCTASection({ release }) {
   return (
-    <section className="relative py-40 overflow-hidden" id="download">
+    <section className="relative py-40 overflow-hidden">
       {/* Amber gradient background */}
       <div
         className="absolute inset-0"
@@ -50,7 +50,7 @@ export default function FinalCTASection() {
           Download Just Apply and run your first application in minutes.
         </p>
 
-        <DownloadButtons tone="dark" size="lg" className="flex flex-col items-center" />
+        <DownloadButtons release={release} tone="dark" size="lg" className="items-center" />
 
         <p className="text-white/50 text-sm font-medium mt-4">
           No credit card · Free to install

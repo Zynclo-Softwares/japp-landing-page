@@ -21,10 +21,10 @@ export default function JustApplyCard3D() {
           ))}
         </ol>
         <dl className="mt-7 grid grid-cols-3 gap-2 border-t border-black/15 pt-5">
-          {['faster', 'tabs open', 'window'].map((label, i) => (
+          {[['20×', 'faster'], ['0', 'tabs open'], ['1', 'window']].map(([value, label]) => (
             <div className="flex flex-col-reverse" key={label}>
               <dt className="text-sm text-[#605b50]">{label}</dt>
-              <dd className="text-2xl font-black text-[#895000] sm:text-4xl">{['20×', '0', '1'][i]}</dd>
+              <dd className="text-2xl font-black text-[#895000] sm:text-4xl">{value}</dd>
             </div>
           ))}
         </dl>

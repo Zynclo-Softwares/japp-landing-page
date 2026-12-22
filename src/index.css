@@ -38,7 +38,6 @@
     --primary: #ffbf27;
     --primary-foreground: #291900;
     --accent-ink: #895000;
-    --amber-glow: oklch(0.852 0.199 91.936 / 0.45);
     --amber-subtle: oklch(0.852 0.199 91.936 / 0.08);
   }
 
@@ -74,6 +73,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Nunito Sans', system-ui, sans-serif;
+    overflow-wrap: anywhere;
   }
 
   :focus-visible {
@@ -91,12 +91,97 @@
   }
 }
 
-@keyframes pulse_glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.85; }
+.site-nav { container: navigation / inline-size; }
+
+@container navigation (max-width: 46rem) {
+  .site-nav .nav-links { display: none; }
 }
 
-@keyframes orbit {
-  0% { transform: rotate(0deg) translateX(140px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(140px) rotate(-360deg); }
+@container navigation (min-width: 40rem) {
+  .nav-watch { display: inline; }
+}
+
+@container navigation (max-width: 21rem) {
+  .nav-preview { display: none; }
+}
+
+@container navigation (max-width: 16rem) {
+  .nav-wordmark { display: none; }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 0.9rem + 9.5vw, 5.5rem);
+}
+
+@media (min-width: 64rem) {
+  .hero-title { font-size: clamp(4rem, 1rem + 5.5vw, 5.5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .application-folder { animation: file-application 550ms ease-out; }
+}
+
+@keyframes file-application {
+  from { transform: translateY(12px) rotate(2deg); }
+}
+
+.downloads {
+  display: grid;
+  grid-template-rows: auto minmax(2rem, auto);
+  container-type: inline-size;
+  width: 100%;
+}
+
+/* Reserve the installer row while the release index loads, including on errors. */
+.download-grid {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-height: 5.75rem;
+}
+
+.download-error {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.download-grid[aria-busy="true"] .download-link {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+}
+
+.download-grid[aria-busy="true"] .download-link > span {
+  visibility: hidden;
+}
+
+.download-link {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  padding: 0.625rem 0.125rem;
+}
+
+.download-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Stack only when enlarged text can no longer fit three readable labels. */
+@container (max-width: 16rem) {
+  .download-grid { grid-auto-flow: row; min-height: 16rem; }
+  .download-note { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 0.5rem; }
+}
+
+@container (max-width: 21rem) {
+  .download-link svg { display: none; }
+  .download-link > span:first-child { font-size: 0.875rem; }
+}
+
+@container (min-width: 30rem) {
+  .download-grid { gap: 0.75rem; min-height: 4.75rem; }
+  .download-note { flex-direction: row; justify-content: center; }
+  .download-note span + span::before { content: '·'; margin: 0 0.25rem; }
 }

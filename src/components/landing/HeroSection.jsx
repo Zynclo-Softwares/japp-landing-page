@@ -1,102 +1,31 @@
-import HeroOrbit from './HeroOrbit.jsx';
 import DownloadButtons from './DownloadButtons.jsx';
 
-export default function HeroSection() {
+export default function HeroSection({ release }) {
   return (
-    <section className="relative overflow-hidden flex flex-col justify-center py-10 pb-16 lg:py-32" style={{ minHeight: '80vh' }} id="how-it-works">
-      {/* Amber mesh blobs */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-[0.12]"
-          style={{ background: 'var(--primary)', filter: 'blur(120px)' }}
-        />
-        <div
-          className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full opacity-[0.10]"
-          style={{ background: 'var(--primary)', filter: 'blur(120px)' }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 mt-2 lg:-mt-20">
-
-        {/* ── Mobile / Tablet ── */}
-        <div className="flex flex-col lg:hidden">
-          <p className="text-[10px] font-bold tracking-[0.10em] uppercase text-muted-foreground mb-1.5">
-            The semi-autonomous apply studio
-          </p>
-          <span
-            className="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black tracking-wide uppercase mb-4"
-            style={{ background: 'oklch(0.852 0.199 91.936 / 0.15)', color: 'var(--primary)' }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: 'var(--primary)' }} />
-            Now in beta
-          </span>
-          <h1
-            className="font-black leading-[0.88] tracking-[-0.04em] mb-6 text-foreground"
-            style={{ fontSize: 'clamp(52px, 16vw, 80px)' }}
-          >
-            Apply to
-            <br />
-            anything.
-            <br />
-            <span style={{ color: 'var(--primary)' }}>In your vibe.</span>
-            <br />
-            At <span style={{ color: 'var(--primary)' }}>20×</span>
-            <br />
-            the speed.
-          </h1>
-          <p className="text-foreground/70 mb-5 text-sm leading-relaxed max-w-sm">
-            You build the profile once. Just Apply researches the company, writes a tailored
-            resume + cover letter in your own template, fills the form, and tracks every shot —
-            with you in the loop.
-          </p>
-          <div className="mb-8">
-            <DownloadButtons tone="light" size="md" />
-          </div>
-
+    <section aria-labelledby="hero-title" className="mx-auto grid max-w-[78rem] items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-24">
+      <div className="mx-auto w-full min-w-0 max-w-xl lg:mx-0">
+        <p className="mb-5 flex items-center gap-2.5 text-sm font-bold text-muted-foreground">
+          <span className="rounded-md bg-[var(--amber-subtle)] px-2 py-1 text-[var(--accent-ink)]">Beta</span>
+          AI job application assistant
+        </p>
+        <h1 id="hero-title" className="hero-title font-[850] leading-[1.04] tracking-tight">
+          Apply to jobs<br />
+          <span className="text-[var(--accent-ink)]">20× faster.</span>
+        </h1>
+        <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-foreground/80 sm:text-lg sm:leading-relaxed">
+          Build your profile once. Just Apply researches each company, tailors your resume and cover letter in your own template, and fills out the forms. You decide when to submit.
+        </p>
+        <div id="download" className="mt-7 scroll-mt-4">
+          <p className="mb-3 font-bold">Download for desktop</p>
+          <DownloadButtons release={release} size="lg" />
         </div>
-
-        {/* ── Desktop: original two-column grid ── */}
-        <div className="hidden lg:grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-2">
-              The semi-autonomous apply studio
-            </p>
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide uppercase mb-6"
-              style={{ background: 'oklch(0.852 0.199 91.936 / 0.15)', color: 'var(--primary)' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: 'var(--primary)' }} />
-              Now in beta
-            </span>
-            <h1
-              className="font-black leading-[0.95] tracking-[-0.035em] mb-6 text-foreground"
-              style={{ fontSize: 'clamp(48px, 7vw, 88px)' }}
-            >
-              Apply to anything.
-              <br />
-              <span style={{ color: 'var(--primary)' }}>In your vibe.</span>
-              <br />
-              At <span style={{ color: 'var(--primary)' }}>20×</span> the speed.
-            </h1>
-            <p
-              className="text-foreground/70 mb-10 max-w-lg"
-              style={{ fontSize: '18px', lineHeight: '1.5', letterSpacing: '-0.005em' }}
-            >
-              You build the profile once. Just Apply researches the company, writes a tailored
-              resume + cover letter in your own template, fills the form, and tracks every shot —
-              with you in the loop.
-            </p>
-            <div className="mb-10">
-              <DownloadButtons tone="light" size="lg" />
-            </div>
-          </div>
-          <div className="flex flex-col items-center justify-center">
-            <HeroOrbit />
-          </div>
-        </div>
-
       </div>
-
+      <img
+        src="/images/application-folder.svg"
+        alt=""
+        width="560" height="500"
+        className="application-folder mx-auto w-full max-w-md lg:max-w-none"
+      />
     </section>
   );
 }

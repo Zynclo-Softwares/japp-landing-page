@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { DOWNLOADS_ENDPOINT } from '../../lib/downloads.js';
+import { DOWNLOADS_ENDPOINT, OS_ORDER } from '../../lib/downloads.js';
 
 /**
  * Fetches the public installer index once per mount.
  *
  * Returns `{ version, assets, loading, error }` where `assets` is keyed by
- * os ("macos" | "windows" | "linux"). A missing key means that platform
- * genuinely has no installer in the latest release (the backend skips
- * rather than 500s mid-rollout), so callers should disable that button
- * instead of assuming all three always exist.
+ * os ("macos" | "windows" | "linux"). During rollouts only some platforms
+ * may have installers. Only render links for those actually available.
  */
 export default function useLatestRelease() {
   const [state, setState] = useState({
@@ -19,29 +17,33 @@ export default function useLatestRelease() {
   });
 
   useEffect(() => {
-    // Guard against setting state after unmount (StrictMode double-invokes
-    // effects in dev, and the fetch can outlive a fast navigation).
-    let alive = true;
+    const controller = new AbortController();
+    const signal = AbortSignal.any && AbortSignal.timeout
+      ? AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)])
+      : controller.signal;
 
-    fetch(DOWNLOADS_ENDPOINT, { headers: { Accept: 'application/json' } })
+    fetch(DOWNLOADS_ENDPOINT, { signal, headers: { Accept: 'application/json' } })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
-        if (!alive) return;
+        if (controller.signal.aborted) return;
         const assets = {};
-        for (const asset of data.assets || []) assets[asset.os] = asset;
-        setState({ version: data.version || null, assets, loading: false, error: null });
+        for (const asset of data.assets || []) {
+          if (OS_ORDER.includes(asset?.os) && typeof asset.url === 'string' && asset.url.startsWith('/')) {
+            assets[asset.os] = asset;
+          }
+        }
+        const version = typeof data.version === 'string' ? data.version.replace(/^v/, '') : null;
+        setState({ version, assets, loading: false, error: null });
       })
       .catch((err) => {
-        if (!alive) return;
+        if (controller.signal.aborted) return;
         setState({ version: null, assets: {}, loading: false, error: err });
       });
 
-    return () => {
-      alive = false;
-    };
+    return () => controller.abort();
   }, []);
 
   return state;

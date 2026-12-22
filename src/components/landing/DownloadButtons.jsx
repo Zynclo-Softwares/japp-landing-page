@@ -1,105 +1,47 @@
-import { Download, Loader2 } from 'lucide-react';
-import useLatestRelease from './useLatestRelease.js';
+import { Download } from 'lucide-react';
 import { OS_ORDER, OS_META, assetHref, detectOS, formatSize } from '../../lib/downloads.js';
 
-/**
- * Three always-current install buttons (macOS / Windows / Linux).
- *
- * Each `href` points at the backend, which 307s to a freshly-signed URL,
- * so these links never go stale and never need updating per release.
- * The visitor's own OS is emphasised, but all three stay clickable —
- * people download for other machines all the time.
- *
- * `tone`:
- *   "light" — for dark/neutral page backgrounds (hero)
- *   "dark"  — for the amber gradient band (final CTA)
- */
-export default function DownloadButtons({ tone = 'light', size = 'md', className = '' }) {
-  const { version, assets, loading, error } = useLatestRelease();
-  const currentOS = detectOS();
-
-  const pad = size === 'lg' ? 'px-6 py-4' : 'px-5 py-3.5';
-  const text = size === 'lg' ? 'text-base' : 'text-sm';
-
-  if (loading) {
-    return (
-      <div className={`flex items-center gap-2 ${tone === 'dark' ? 'text-white/70' : 'text-foreground/60'} ${className}`}>
-        <Loader2 size={16} className="animate-spin" />
-        <span className="text-sm font-medium">Fetching the latest build…</span>
-      </div>
-    );
-  }
-
-  // Never leave the visitor at a dead end: if the index is unreachable we
-  // say so plainly rather than rendering buttons that go nowhere.
-  if (error || OS_ORDER.every((os) => !assets[os])) {
-    return (
-      <p className={`text-sm font-medium ${tone === 'dark' ? 'text-white/70' : 'text-foreground/60'} ${className}`}>
-        Downloads are temporarily unavailable — please try again shortly.
-      </p>
-    );
-  }
+export default function DownloadButtons({ release, tone = 'light', size = 'md', className = '' }) {
+  const { version, assets, loading, error } = release;
+  const platforms = loading ? OS_ORDER : OS_ORDER.filter(os => assets[os]);
+  const primary = detectOS() ?? 'macos';
+  const unavailable = !loading && (error || !platforms.length);
+  const primaryStyle = tone === 'dark'
+    ? 'border-transparent bg-neutral-950 text-white'
+    : 'border-transparent bg-primary text-primary-foreground';
 
   return (
-    <div className={className}>
-      <div className="flex flex-wrap gap-2.5">
-        {OS_ORDER.map((os) => {
+    <div className={`downloads ${className}`}>
+      <div className="download-grid" aria-busy={loading} aria-hidden={loading || undefined}>
+        {platforms.map(os => {
           const asset = assets[os];
-          if (!asset) return null;
-
-          const isPrimary = currentOS ? os === currentOS : os === 'macos';
-          const meta = OS_META[os];
-          const sizeLabel = formatSize(asset.size);
-
-          const primaryStyle =
-            tone === 'dark'
-              ? { background: 'oklch(0.145 0 0)', color: 'oklch(0.985 0 0)', boxShadow: '0 8px 32px -4px oklch(0 0 0 / 0.4)' }
-              : {
-                  background: 'var(--primary)',
-                  color: 'var(--primary-foreground)',
-                  boxShadow: '0 10px 40px -10px oklch(0.852 0.199 91.936 / 0.45)',
-                };
-          // Secondary buttons carry a real surface rather than a bare border —
-          // on the near-black hero a transparent chip reads as unstyled text,
-          // not something clickable. `--muted`/`--card` are theme tokens, so
-          // this stays legible in both light and dark.
-          const secondaryStyle =
-            tone === 'dark'
-              ? { background: 'oklch(1 0 0 / 0.18)', color: '#fff', border: '1px solid oklch(1 0 0 / 0.28)' }
-              : {
-                  background: 'var(--muted)',
-                  color: 'var(--foreground)',
-                  border: '1px solid var(--border)',
-                  boxShadow: '0 2px 12px -4px oklch(0 0 0 / 0.35)',
-                };
-
+          const { label, note } = OS_META[os];
+          const fileSize = formatSize(asset?.size);
           return (
             <a
               key={os}
-              href={assetHref(asset)}
-              // The backend redirects to a download-disposition URL, so no
-              // `download` attr and no target="_blank" — a new tab would
-              // flash and close on navigation.
-              className={`inline-flex items-center gap-2.5 ${pad} rounded-xl ${text} font-bold transition-all duration-180 active:scale-95 hover:opacity-90`}
-              style={isPrimary ? primaryStyle : secondaryStyle}
+              href={asset ? assetHref(asset) : undefined}
+              className={`download-link rounded-xl border text-center transition-colors ${
+                os === primary ? primaryStyle : 'border-foreground/20 bg-card text-foreground'
+              } ${loading ? 'pointer-events-none' : 'hover:border-current'}`}
             >
-              <Download size={size === 'lg' ? 18 : 16} />
-              <span className="flex flex-col items-start leading-tight">
-                <span>{meta.label}</span>
-                <span className="font-medium opacity-70 text-[11px]">
-                  {meta.note}
-                  {sizeLabel ? ` · ${sizeLabel}` : ''}
-                </span>
+              <span className={`flex items-center justify-center gap-1.5 font-extrabold ${size === 'lg' ? 'text-base' : 'text-sm'}`}>
+                <Download aria-hidden="true" size={16} />
+                <span><span className="sr-only">Download for </span>{label}</span>
+              </span>
+              <span className="download-note text-xs font-semibold">
+                <span>{note}</span>
+                {fileSize && <span>{fileSize}</span>}
               </span>
             </a>
           );
         })}
       </div>
-      {version ? (
-        <p className={`mt-3 text-[12px] font-medium ${tone === 'dark' ? 'text-white/60' : 'text-muted-foreground'}`}>
-          Version {version} · free to install
-        </p>
-      ) : null}
+      <p role="status" className={`min-h-5 text-sm font-semibold text-muted-foreground ${unavailable ? 'download-error' : 'mt-3'}`}>
+        {loading ? 'Fetching the latest build…' : unavailable
+          ? 'Downloads are temporarily unavailable. Please try again shortly.'
+          : <>{version && `Version ${version} · `}Free to install</>}
+      </p>
     </div>
   );
 }
