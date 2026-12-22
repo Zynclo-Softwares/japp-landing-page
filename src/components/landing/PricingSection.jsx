@@ -46,7 +46,7 @@ export default function PricingSection() {
             </a>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 lg:p-8">
+          <div className="surface-card rounded-2xl bg-card p-4 sm:p-6 lg:p-8">
             <p className="text-sm font-semibold text-[var(--accent-ink)]">Available to everyone</p>
             <h3 id="credit-packs" className="mt-2 text-2xl font-bold">Credit packs</h3>
             <p className="mt-4 leading-relaxed text-muted-foreground">

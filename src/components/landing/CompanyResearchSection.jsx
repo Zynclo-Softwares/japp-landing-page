@@ -9,7 +9,7 @@ const researchItems = [
 
 function ResearchIllustration() {
   return (
-    <figure className="rounded-2xl bg-card p-5 shadow-sm sm:p-7 lg:col-start-1 lg:row-start-1">
+    <figure className="surface-card rounded-2xl bg-card p-5 sm:p-7 lg:col-start-1 lg:row-start-1">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-4">
         <span className="text-xl font-bold">Anthropic</span>
         <span className="text-sm font-semibold text-muted-foreground">Company dossier</span>
@@ -35,7 +35,7 @@ function ResearchIllustration() {
 
 export default function CompanyResearchSection() {
   return (
-    <section className="bg-muted/40 px-5 py-16 md:px-8 md:py-24">
+    <section className="bg-muted/60 px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-xl items-center gap-10 lg:max-w-6xl lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">Deep company research</p>

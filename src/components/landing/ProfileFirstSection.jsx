@@ -23,7 +23,7 @@ const steps = [
 
 export default function ProfileFirstSection() {
   return (
-    <section id="how-it-works" className="bg-muted/40 px-5 py-16 md:py-24">
+    <section id="how-it-works" className="bg-muted/60 px-5 py-16 md:py-24">
       <header className="mb-10 text-center">
         <p className="mb-3 text-sm font-bold text-[var(--accent-ink)]">How it works</p>
         <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight md:text-5xl">
@@ -33,7 +33,7 @@ export default function ProfileFirstSection() {
       <ol className="mx-auto max-w-xl space-y-4 md:max-w-4xl md:space-y-0">
         {steps.map(({ title, desc }, index) => (
           <li key={title} className="relative md:w-1/2 md:odd:pr-5 md:odd:text-right md:even:ml-auto md:even:pl-5">
-            <div className="rounded-2xl bg-card p-5 md:p-6">
+            <div className="surface-card rounded-2xl bg-card p-5 md:p-6">
               <span aria-hidden="true" className="text-2xl font-extrabold text-[var(--accent-ink)]">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -45,7 +45,7 @@ export default function ProfileFirstSection() {
                 aria-hidden="true"
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
-                className={`absolute top-1/2 hidden h-1/2 w-1/2 text-[var(--primary)] md:block ${index % 2 ? 'right-full -scale-x-100' : 'left-full'}`}
+                className={`absolute top-1/2 hidden h-1/2 w-1/2 text-[var(--connector)] md:block ${index % 2 ? 'right-full -scale-x-100' : 'left-full'}`}
               >
                 <path d="M0 0 C70 0 100 25 100 100" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="8 7" vectorEffect="non-scaling-stroke" />
               </svg>

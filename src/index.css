@@ -15,22 +15,22 @@
     color-scheme: light;
     scroll-padding-top: 5rem;
     /* HSL values for Tailwind utility classes */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    --background: 40 33% 99%;
+    --foreground: 30 10% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 30 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 97%;
-    --muted-foreground: 0 0% 36%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 9%;
+    --popover-foreground: 30 10% 8%;
+    --secondary: 38 25% 94%;
+    --secondary-foreground: 30 10% 8%;
+    --muted: 38 30% 91%;
+    --muted-foreground: 30 8% 32%;
+    --accent: 38 25% 94%;
+    --accent-foreground: 30 10% 8%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 91%;
-    --input: 0 0% 91%;
+    --border: 35 18% 84%;
+    --input: 35 18% 84%;
     --ring: 43 95% 60%;
     --radius: 0.625rem;
 
@@ -38,7 +38,9 @@
     --primary: #ffbf27;
     --primary-foreground: #291900;
     --accent-ink: #895000;
-    --amber-subtle: oklch(0.852 0.199 91.936 / 0.08);
+    --connector: #c98a00;
+    --amber-subtle: oklch(0.852 0.199 91.936 / 0.18);
+    --card-edge: 0 0 0 1px hsl(var(--border)), 0 1px 2px hsl(30 20% 20% / 0.06), 0 8px 24px -12px hsl(30 30% 20% / 0.12);
   }
 
   .dark {
@@ -62,8 +64,14 @@
     --ring: 43 90% 56%;
 
     --accent-ink: var(--primary);
+    --connector: var(--primary);
+    --amber-subtle: oklch(0.852 0.199 91.936 / 0.1);
+    --card-edge: none;
   }
 }
+
+/* Light cards need an edge to separate from tinted bands. */
+.surface-card { box-shadow: var(--card-edge); }
 
 @layer base {
   * {
