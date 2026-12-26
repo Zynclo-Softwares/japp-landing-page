@@ -380,6 +380,14 @@
 .guide a { text-decoration: underline; text-underline-offset: 0.2em; }
 .guide .guide-date { font-size: 0.9375rem; color: hsl(var(--muted-foreground)); }
 .guide .guide-answer { margin-top: 2rem; padding: 1.25rem 1.5rem; border-radius: calc(var(--radius) + 8px); background: var(--amber-subtle); }
+.guide-table { overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); }
+.guide-table table { width: 100%; min-width: 44rem; font-size: 0.9375rem; line-height: 1.5; text-align: left; overflow-wrap: normal; }
+.guide-table th, .guide-table td { padding: 0.875rem 1rem; vertical-align: top; }
+.guide-table th { font-weight: 700; }
+.guide-table thead { background: hsl(var(--muted)); }
+.guide-table tbody tr { border-top: 1px solid hsl(var(--border)); }
+.guide-table tbody tr:first-child { background: var(--amber-subtle); }
+@media (min-width: 64rem) { .guide-table { margin-inline: -5rem; } }
 .guide-compare { display: grid; gap: 1rem; }
 .guide-compare > div { padding: 1.25rem; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); }
 .guide-compare dt { font-weight: 700; }

@@ -8,6 +8,14 @@ export const guides = [
     published: '2026-12-26',
     updated: '2026-12-26',
   },
+  {
+    slug: 'ai-job-application-tools-compared',
+    title: 'AI job application tools compared',
+    metaTitle: 'AI Job Application Tools Compared: Simplify, LazyApply & More',
+    description: 'Compare Simplify, Jobscan, JobCopilot, LazyApply, LoopCV, Huntr, Teal and Just Apply on price, control and who submits your application.',
+    published: '2026-12-26',
+    updated: '2026-12-26',
+  },
 ];
 
 export const guidePath = (slug) => `/guides/${slug}/`;
