@@ -51,7 +51,7 @@ export default function Footer({ theme, version }) {
         )}
         <div className="mt-8 flex flex-col justify-between gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Just Apply by{' '}
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Just Apply by{' '}
             <a href="https://zynclo.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2 hover:text-foreground">Zynclo</a>. All rights reserved.
           </p>
           <a href="mailto:support@zynclo.com" className="font-bold underline underline-offset-2 hover:text-foreground">support@zynclo.com</a>

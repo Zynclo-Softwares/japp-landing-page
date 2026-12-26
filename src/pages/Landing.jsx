@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
 import DemoVideoSection from '../components/landing/DemoVideoSection.jsx';
@@ -15,15 +15,12 @@ import Footer from '../components/landing/Footer.jsx';
 import useLatestRelease from '../components/landing/useLatestRelease.js';
 
 export default function Landing() {
-  // The head script sets this before paint so only the correct images are requested.
-  const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  // The prerendered HTML uses the default theme. The head script has already set the visitor's own colors.
+  const [theme, setTheme] = useState('dark');
   const release = useLatestRelease();
 
-  // Sections only exist once React renders, so shared links like /#pricing need a nudge.
-  useLayoutEffect(() => {
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: 'instant' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('dark')) setTheme('light');
   }, []);
 
   function toggleTheme() {

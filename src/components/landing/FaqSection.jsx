@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-const faqs = [
+// Also published as structured data, see src/lib/structured-data.js.
+export const faqs = [
   {
     q: 'What job boards does Just Apply support?',
     a: 'Any website where a human can apply — LinkedIn, Wellfound, Lever, Greenhouse, Workday, Ashby, and even that Notion page some founder posted on Twitter. If it\'s in a browser, we can apply to it.',

@@ -1,10 +1,14 @@
+import { useSyncExternalStore } from 'react';
 import { Download } from 'lucide-react';
 import { OS_ORDER, OS_META, assetHref, detectOS, formatSize } from '../../lib/downloads.js';
+
+const noChanges = () => () => {};
 
 export default function DownloadButtons({ release, tone = 'light', size = 'md', className = '' }) {
   const { version, assets, loading, error } = release;
   const platforms = loading ? OS_ORDER : OS_ORDER.filter(os => assets[os]);
-  const primary = detectOS() ?? 'macos';
+  // The prerendered HTML can't know the visitor's OS, so it starts from the default.
+  const primary = useSyncExternalStore(noChanges, detectOS, () => null) ?? 'macos';
   const unavailable = !loading && (error || !platforms.length);
   const primaryStyle = tone === 'dark'
     ? 'border-transparent bg-neutral-950 text-white'

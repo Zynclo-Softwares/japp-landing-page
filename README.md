@@ -13,6 +13,12 @@ npm run dev
 
 Run `npm run lint` and `npm run typecheck` to check the source. Run `npm run build` followed by `npm run preview` to test the production build.
 
+## Search engines
+
+`npm run build` also runs `scripts/prerender.mjs`, which puts the full page content into `dist/index.html` and writes `404.html`. Titles and descriptions are in `index.html`. The schema.org data is in `src/lib/structured-data.js` and reuses the questions from `FaqSection.jsx`. Update its price there if Just Apply stops being free to install.
+
+Anything rendered on the landing page must give the same output at build time and in the browser. Read `window`, `document` or `navigator` in effects and event handlers, not during render.
+
 ## Hosting and downloads
 
 Pushes to `main` run `.github/workflows/deploy.yml`, which publishes `dist/` to GitHub Pages. `public/CNAME` sets the custom domain, and `public/images/` contains the icons, social image and theme-specific screenshots.
