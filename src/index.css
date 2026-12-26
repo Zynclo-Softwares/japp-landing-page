@@ -309,15 +309,16 @@
   .touch-hidden { display: none; }
 }
 
-/* The hero fills the first screen below the nav (4rem, or 4.5rem from md, plus its border). */
+/* The hero fills the first screen below the nav (4rem, or 4.5rem from md, plus its border).
+   The cap matters for search: Google renders pages in a very tall window, which would push the text out of its view. */
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 4rem - 1px);
-  min-height: calc(100svh - 4rem - 1px);
+  min-height: min(100vh - 4rem - 1px, 60rem);
+  min-height: min(100svh - 4rem - 1px, 60rem);
 }
 @media (min-width: 48rem) {
-  .hero { min-height: calc(100vh - 4.5rem - 1px); min-height: calc(100svh - 4.5rem - 1px); }
+  .hero { min-height: min(100vh - 4.5rem - 1px, 80rem); min-height: min(100svh - 4.5rem - 1px, 80rem); }
 }
 
 /* Phones: words and one action only. Tablets: the artwork takes whatever height is left over. */
