@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 export const faqs = [
   {
     q: 'What job boards does Just Apply support?',
-    a: 'Any website where a human can apply — LinkedIn, Wellfound, Lever, Greenhouse, Workday, Ashby, and even that Notion page some founder posted on Twitter. If it\'s in a browser, we can apply to it.',
+    a: 'It works in a browser, so it isn\'t tied to one job board. That includes Wellfound, Lever, Greenhouse, Workday, Ashby and company career pages. Some sites limit automated tools. LinkedIn doesn\'t allow them and can restrict accounts that use them, so if you find a job there, apply on the employer\'s own site.',
   },
   {
     q: 'What do you mean by "bring your own template"?',
@@ -25,7 +25,7 @@ export const faqs = [
   },
   {
     q: 'Does the agent ever submit without my review?',
-    a: 'No. Every resume and cover letter waits for your approval (or your feedback for another pass), and the agent always stops to ask you before it clicks the final submit button. You\'re always in the loop.',
+    a: 'It is built not to. Every resume and cover letter waits for your approval or feedback, and the agent is told to ask before the final submit. On some forms the last button says "Continue" or "Save", and it can miss that, so stay with it on the last page.',
   },
   {
     q: 'Is my data private?',

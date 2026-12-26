@@ -34,7 +34,7 @@ export default function FormFillSection() {
               style={{ fontSize: '17px', lineHeight: '1.6' }}
             >
               The agent already has your profile. It fills every field, uploads your tailored
-              resume, and submits — without you touching the keyboard.
+              resume, and gets the form ready for your final check.
             </p>
             <p
               className="text-sm font-semibold italic text-foreground/40 border-l-2 pl-4"

@@ -10,7 +10,7 @@ export default function HITLSection() {
             The agent pauses.<br />You approve. You edit. You ship.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/75 sm:text-lg">
-            The agent does the legwork. You review every document, and nothing gets submitted until you say so.
+            The agent does the legwork. You review every document, and it is built to check with you before submitting.
           </p>
           <dl className="mt-8 space-y-5">
             <div>
@@ -19,7 +19,7 @@ export default function HITLSection() {
             </div>
             <div>
               <dt className="font-bold">Submit gate</dt>
-              <dd className="mt-1 text-muted-foreground">The agent always asks you before the final submit.</dd>
+              <dd className="mt-1 text-muted-foreground">The agent is built to ask you before the final submit. Stay with it on the last page, since some forms label that button unclearly.</dd>
             </div>
           </dl>
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const boards = ['LinkedIn', 'Wellfound', 'Lever', 'Greenhouse', 'Workday'];
+const boards = ['Wellfound', 'Lever', 'Greenhouse', 'Workday', 'Ashby'];
 
 const MERIDIANS = 10;
 const SPIN_SECONDS = 18;
