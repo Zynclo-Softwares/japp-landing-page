@@ -118,7 +118,7 @@ export default function CompareTools() {
       <h3>Is it safe to let AI apply to jobs for me?</h3>
       <p>
         It’s safer when you check each application, since your name is on it. Also read the rules of the job site you’re using, because
-        some limit automated tools.
+        some limit automated tools. Our guide on <a href="/guides/can-ai-apply-to-jobs-for-you/">letting AI apply for you</a> covers the risks.
       </p>
       <h3>Do more applications mean more interviews?</h3>
       <p>

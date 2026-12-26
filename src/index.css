@@ -387,7 +387,10 @@
 .guide-table thead { background: hsl(var(--muted)); }
 .guide-table tbody tr { border-top: 1px solid hsl(var(--border)); }
 .guide-table tbody tr:first-child { background: var(--amber-subtle); }
-@media (min-width: 64rem) { .guide-table { margin-inline: -5rem; } }
+@media (min-width: 64rem) { .guide-table:not(.guide-table-small) { margin-inline: -5rem; } }
+.guide-table-small table { min-width: 0; }
+/* The first row is highlighted only where it is Just Apply. */
+.guide-table-small tbody tr:first-child { background: none; }
 .guide-compare { display: grid; gap: 1rem; }
 .guide-compare > div { padding: 1.25rem; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); }
 .guide-compare dt { font-weight: 700; }
