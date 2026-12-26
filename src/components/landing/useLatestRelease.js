@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
-import { DOWNLOADS_ENDPOINT, OS_ORDER } from '../../lib/downloads.js';
+import { DOWNLOADS_ENDPOINT, builtInRelease, parseRelease } from '../../lib/downloads.js';
 
 /**
- * Fetches the public installer index once per mount.
+ * The installers to offer: `{ version, assets, loading, confirmed, error }`, with `assets` keyed by
+ * os ("macos" | "windows" | "linux"). During rollouts only some platforms may have installers.
  *
- * Returns `{ version, assets, loading, error }` where `assets` is keyed by
- * os ("macos" | "windows" | "linux"). During rollouts only some platforms
- * may have installers. Only render links for those actually available.
+ * Starts from the release built into the page, then checks the public index once per mount.
+ * `confirmed` turns true when that check ends, because the API only serves the newest installers.
  */
 export default function useLatestRelease() {
-  const [state, setState] = useState({
-    version: null,
-    assets: {},
-    loading: true,
-    error: null,
+  const [state, setState] = useState(() => {
+    const release = builtInRelease();
+    return { version: null, assets: {}, ...release, loading: !release, confirmed: false, error: null };
   });
 
   useEffect(() => {
@@ -29,18 +27,12 @@ export default function useLatestRelease() {
       })
       .then((data) => {
         if (controller.signal.aborted) return;
-        const assets = {};
-        for (const asset of data.assets || []) {
-          if (OS_ORDER.includes(asset?.os) && typeof asset.url === 'string' && asset.url.startsWith('/')) {
-            assets[asset.os] = asset;
-          }
-        }
-        const version = typeof data.version === 'string' ? data.version.replace(/^v/, '') : null;
-        setState({ version, assets, loading: false, error: null });
+        setState({ ...parseRelease(data), loading: false, confirmed: true, error: null });
       })
-      .catch((err) => {
+      .catch((error) => {
         if (controller.signal.aborted) return;
-        setState({ version: null, assets: {}, loading: false, error: err });
+        // Keep any built-in links. They still work unless a newer release came out since the build.
+        setState((current) => ({ ...current, loading: false, confirmed: true, error }));
       });
 
     return () => controller.abort();

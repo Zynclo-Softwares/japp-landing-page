@@ -15,6 +15,15 @@
         document.querySelector('meta[name="color-scheme"]').content = theme;
       })();
 
+      // A best guess at the visitor's OS, only used to highlight one download button.
+      // Phones are left out first, because their names also contain "mac" or "linux".
+      (() => {
+        const ua = `${navigator.userAgent} ${navigator.platform}`.toLowerCase();
+        const os = /android|iphone|ipad|ipod/.test(ua) ? null
+          : /win/.test(ua) ? 'windows' : /mac/.test(ua) ? 'macos' : /linux|x11/.test(ua) ? 'linux' : null;
+        if (os) document.documentElement.dataset.os = os;
+      })();
+
       // A reload starts at the top: no restored scroll position, no leftover #section.
       history.scrollRestoration = 'manual';
       if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {

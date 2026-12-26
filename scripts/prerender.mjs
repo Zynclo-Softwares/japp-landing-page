@@ -2,6 +2,7 @@
 // and link previews see the content without running JavaScript. Also writes the guides, sitemap.xml and 404.html.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DOWNLOAD_API_BASE, parseRelease } from '../src/lib/downloads.js';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const server = fileURLToPath(new URL('../dist-ssr/', import.meta.url));
@@ -16,7 +17,29 @@ const swap = (html, pattern, value) => {
 
 // "<" is escaped so no text can close the script tag early.
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-const page = swap(swap(template, /<!--structured-data-->/, jsonLd(structuredData)), /<!--app-html-->/, render('/'));
+
+// The current installers go into the page, so the download buttons don't wait for the API.
+// If the API can't be reached, the page loads them in the browser instead.
+async function currentRelease() {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(`${DOWNLOAD_API_BASE}/api/downloads/latest`, { signal: AbortSignal.timeout(10_000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!Object.keys(parseRelease(data).assets).length) throw new Error('no installers listed');
+      return data;
+    } catch (error) {
+      console.warn(`Download index, attempt ${attempt}: ${error.message}`);
+    }
+  }
+  return null;
+}
+const release = await currentRelease();
+globalThis.__BUILT_IN_RELEASE__ = release;
+const releaseJson = release
+  ? `\n    <script type="application/json" id="built-in-release">${JSON.stringify(release).replace(/</g, '\\u003c')}</script>`
+  : '';
+const page = swap(swap(template, /<!--structured-data-->/, jsonLd(structuredData) + releaseJson), /<!--app-html-->/, render('/'));
 await writeFile(`${dist}index.html`, page.replace(/\s*<!--\/?page-meta-->/g, ''));
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -51,4 +74,4 @@ const notFound = '<title>Page not found | Just Apply</title>\n    <meta name="ro
 await writeFile(`${dist}404.html`, swap(swap(template, /<!--page-meta-->[\s\S]*<!--\/page-meta-->/, notFound), /<!--app-html-->/, ''));
 
 await rm(server, { recursive: true, force: true });
-console.log(`prerendered index.html (${(page.length / 1024).toFixed(1)} kB), ${guidePages.length} guide pages, sitemap.xml and 404.html`);
+console.log(`prerendered index.html with ${release ? `installers for ${release.version}` : 'NO built-in installers'} (${(page.length / 1024).toFixed(1)} kB), ${guidePages.length} guide pages, sitemap.xml and 404.html`);

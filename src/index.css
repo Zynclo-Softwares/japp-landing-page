@@ -155,7 +155,7 @@
   align-self: center;
 }
 
-.download-grid[aria-busy="true"] .download-link {
+:root .download-grid[aria-busy="true"] .download-link[data-os] {
   background: hsl(var(--muted));
   border-color: hsl(var(--border));
 }
@@ -170,6 +170,24 @@
   gap: 0.25rem;
   padding: 0.625rem 0.125rem;
 }
+
+/* Highlight the visitor's own OS. The script in index.html sets data-os before the first paint. */
+:root:not([data-os]) .download-link[data-os="macos"],
+:root[data-os="macos"] .download-link[data-os="macos"],
+:root[data-os="windows"] .download-link[data-os="windows"],
+:root[data-os="linux"] .download-link[data-os="linux"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  --edge: #c98a00;
+}
+:root:not([data-os]) .download-link[data-os="macos"]:not(:hover),
+:root[data-os="macos"] .download-link[data-os="macos"]:not(:hover),
+:root[data-os="windows"] .download-link[data-os="windows"]:not(:hover),
+:root[data-os="linux"] .download-link[data-os="linux"]:not(:hover) {
+  border-color: transparent;
+}
+.downloads[data-tone="dark"] { --primary: #0a0a0a; --primary-foreground: #fff; }
+:root .downloads[data-tone="dark"] .download-link[data-os] { --edge: hsl(var(--foreground) / 0.22); }
 
 .download-note {
   display: flex;

@@ -1,21 +1,22 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
-import { OS_ORDER, OS_META, assetHref, detectOS, formatSize } from '../../lib/downloads.js';
-
-const noChanges = () => () => {};
+import { OS_ORDER, OS_META, assetHref, formatSize } from '../../lib/downloads.js';
 
 export default function DownloadButtons({ release, tone = 'light', size = 'md', className = '' }) {
-  const { version, assets, loading, error } = release;
+  const { version, assets, loading, confirmed } = release;
   const platforms = loading ? OS_ORDER : OS_ORDER.filter(os => assets[os]);
-  // The prerendered HTML can't know the visitor's OS, so it starts from the default.
-  const primary = useSyncExternalStore(noChanges, detectOS, () => null) ?? 'macos';
-  const unavailable = !loading && (error || !platforms.length);
-  const primaryStyle = tone === 'dark'
-    ? 'border-transparent bg-neutral-950 text-white'
-    : 'border-transparent bg-primary text-primary-foreground';
+  const unavailable = !loading && !platforms.length;
+
+  // A click before the check ends waits for it, so nobody lands on an installer that was just replaced.
+  const [wanted, setWanted] = useState(null);
+  useEffect(() => {
+    if (!wanted || !confirmed) return;
+    setWanted(null);
+    if (assets[wanted]) window.location.assign(assetHref(assets[wanted]));
+  }, [wanted, confirmed, assets]);
 
   return (
-    <div className={`downloads ${className}`}>
+    <div className={`downloads ${className}`} data-tone={tone}>
       <div className="download-grid" aria-busy={loading} aria-hidden={loading || undefined}>
         {platforms.map(os => {
           const asset = assets[os];
@@ -25,9 +26,14 @@ export default function DownloadButtons({ release, tone = 'light', size = 'md', 
             <a
               key={os}
               href={asset ? assetHref(asset) : undefined}
-              className={`download-link squishy rounded-xl border text-center transition-colors ${
-                os === primary ? primaryStyle : 'border-foreground/20 bg-card text-foreground'
-              } ${loading ? 'pointer-events-none' : 'hover:border-current'}`}
+              data-os={os}
+              onClick={(event) => {
+                if (confirmed || event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                setWanted(os);
+              }}
+              className={`download-link squishy rounded-xl border border-foreground/20 bg-card text-center text-foreground transition-colors ${
+                loading ? 'pointer-events-none' : 'hover:border-current'}`}
             >
               <span className={`flex items-center justify-center gap-1.5 font-extrabold ${size === 'lg' ? 'text-base' : 'text-sm'}`}>
                 <Download aria-hidden="true" size={16} />

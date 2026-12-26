@@ -23,21 +23,25 @@ export const OS_META = {
 
 export const OS_ORDER = ['macos', 'windows', 'linux'];
 
+/** Turns the API's answer into `{ version, assets }`, with assets keyed by OS. */
+export function parseRelease(data) {
+  const assets = {};
+  for (const asset of data?.assets || []) {
+    if (OS_ORDER.includes(asset?.os) && typeof asset.url === 'string' && asset.url.startsWith('/')) {
+      assets[asset.os] = asset;
+    }
+  }
+  return { version: typeof data?.version === 'string' ? data.version.replace(/^v/, '') : null, assets };
+}
+
 /**
- * Best-effort guess at the visitor's OS so we can emphasise one button.
- * Only ever used for styling — every button stays clickable, because a
- * wrong guess must never block someone from getting the right installer.
+ * The release that was current when the site was built, so the buttons are in the first paint.
+ * scripts/prerender.mjs sets the global for its own render and writes the same data into the page.
  */
-export function detectOS() {
-  if (typeof navigator === 'undefined') return null;
-  const ua = `${navigator.userAgent || ''} ${navigator.platform || ''}`.toLowerCase();
-  // Order matters: iOS/Android UAs also contain "mac"/"linux".
-  if (/android/.test(ua)) return null;
-  if (/iphone|ipad|ipod/.test(ua)) return null;
-  if (/win/.test(ua)) return 'windows';
-  if (/mac/.test(ua)) return 'macos';
-  if (/linux|x11/.test(ua)) return 'linux';
-  return null;
+export function builtInRelease() {
+  const json = typeof document === 'undefined' ? null : document.getElementById('built-in-release')?.textContent;
+  const data = json ? JSON.parse(json) : globalThis.__BUILT_IN_RELEASE__;
+  return data ? parseRelease(data) : null;
 }
 
 /** Human-readable size for the button subtitle (e.g. "178 MB"). */
