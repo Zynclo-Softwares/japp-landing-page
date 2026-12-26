@@ -6,7 +6,7 @@ export default function WorkdayApplications() {
       slug="fill-out-workday-applications-faster"
       cta={{
         title: 'Tired of typing the same answers?',
-        text: 'Just Apply is our desktop app for macOS, Windows and Linux. It fills in application forms from your profile, including on Workday, and uploads a resume tailored to the job. You check the answers before anything is sent. It is free to install, and applications use paid credits.',
+        text: 'Just Apply is our desktop app for macOS, Windows and Linux. It fills in application forms from your profile, including on Workday, and uploads a resume tailored to the job. You can watch it work and check the answers as it goes. It is free to install, and applications use paid credits.',
       }}
     >
       <p className="guide-answer">

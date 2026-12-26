@@ -6,7 +6,7 @@ export default function AiApplySafely() {
       slug="can-ai-apply-to-jobs-for-you"
       cta={{
         title: 'Want AI to help, with you in charge?',
-        text: 'Just Apply prepares each application in front of you. You approve the resume and cover letter, and it asks before the final submit. It runs on macOS, Windows and Linux, and is free to install. Applications use paid credits.',
+        text: 'Just Apply prepares each application in front of you. You approve the resume and cover letter, and it is built to ask before the final submit. Stay with it on the last page, as you should with any tool. It runs on macOS, Windows and Linux, and is free to install. Applications use paid credits.',
       }}
     >
       <p className="guide-answer">
