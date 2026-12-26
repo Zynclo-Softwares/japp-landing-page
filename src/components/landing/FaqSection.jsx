@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 export const faqs = [
   {
     q: 'What job boards does Just Apply support?',
-    a: 'It works in a browser, so it isn\'t tied to one job board. That includes Wellfound, Lever, Greenhouse, Workday, Ashby and company career pages. Some sites limit automated tools. LinkedIn doesn\'t allow them and can restrict accounts that use them, so if you find a job there, apply on the employer\'s own site.',
+    a: 'Almost any job site or company career page you can open in a browser. The agent has its own browser, and we\'ve tuned it for popular application systems such as Workday, Greenhouse, Lever and Ashby. It can work on other ordinary websites too.',
   },
   {
     q: 'What do you mean by "bring your own template"?',
