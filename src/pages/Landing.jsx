@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import Nav from '../components/landing/Nav.jsx';
 import HeroSection from '../components/landing/HeroSection.jsx';
 import DemoVideoSection from '../components/landing/DemoVideoSection.jsx';
@@ -13,25 +12,11 @@ import PricingSection from '../components/landing/PricingSection.jsx';
 import FaqSection from '../components/landing/FaqSection.jsx';
 import Footer from '../components/landing/Footer.jsx';
 import useLatestRelease from '../components/landing/useLatestRelease.js';
+import useTheme from '../hooks/use-theme.js';
 
 export default function Landing() {
-  // The prerendered HTML uses the default theme. The head script has already set the visitor's own colors.
-  const [theme, setTheme] = useState('dark');
+  const [theme, toggleTheme] = useTheme();
   const release = useLatestRelease();
-
-  useEffect(() => {
-    if (!document.documentElement.classList.contains('dark')) setTheme('light');
-  }, []);
-
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.classList.toggle('dark', next === 'dark');
-    document.querySelector('meta[name="color-scheme"]').setAttribute('content', next);
-    setTheme(next);
-    try {
-      localStorage.setItem('japp-theme', next);
-    } catch { /* Keep the in-page toggle usable when storage is blocked. */ }
-  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">

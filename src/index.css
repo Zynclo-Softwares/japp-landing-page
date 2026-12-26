@@ -366,3 +366,23 @@
   66% { transform: translateY(0); opacity: 0; }
   100% { transform: translateY(0); opacity: 1; }
 }
+
+/* ---------- Guides: long-form text ---------- */
+.guide { font-size: 1.0625rem; line-height: 1.75; }
+.guide > * + * { margin-top: 1.25rem; }
+.guide > h2 { margin-top: 3rem; font-size: 1.625rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.guide > h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.guide > h2 + *, .guide > h3 + * { margin-top: 0.75rem; }
+.guide > ul { padding-left: 1.25rem; list-style: disc; }
+.guide > ul > li + li { margin-top: 0.5rem; }
+.guide > ul > li::marker { color: var(--accent-ink); }
+.guide > blockquote { padding: 1rem 1.25rem; border-radius: var(--radius); background: hsl(var(--muted)); }
+.guide a { text-decoration: underline; text-underline-offset: 0.2em; }
+.guide .guide-date { font-size: 0.9375rem; color: hsl(var(--muted-foreground)); }
+.guide .guide-answer { margin-top: 2rem; padding: 1.25rem 1.5rem; border-radius: calc(var(--radius) + 8px); background: var(--amber-subtle); }
+.guide-compare { display: grid; gap: 1rem; }
+.guide-compare > div { padding: 1.25rem; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); }
+.guide-compare dt { font-weight: 700; }
+.guide-compare dd { margin-top: 0.375rem; line-height: 1.6; }
+.guide-compare > div:last-child { border-color: var(--connector); }
+@media (min-width: 40rem) { .guide-compare { grid-template-columns: 1fr 1fr; } }
