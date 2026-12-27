@@ -3,6 +3,10 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DOWNLOAD_API_BASE, parseRelease } from '../src/lib/downloads.js';
+import { guidePath, guides } from '../src/lib/guides.js';
+
+// Change this only when the homepage content really changes. Google ignores dates it finds unreliable.
+const HOMEPAGE_UPDATED = '2026-12-26T18:54:40-05:00';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const server = fileURLToPath(new URL('../dist-ssr/', import.meta.url));
@@ -66,7 +70,15 @@ for (const { path, title, description, type, data } of guidePages) {
   await writeFile(`${dist}${path.slice(1)}index.html`, swap(swap(template, /<!--page-meta-->[\s\S]*<!--\/page-meta-->/, head), /<!--app-html-->/, body));
 }
 
-const urls = ['/', ...guidePages.map(({ path }) => path)].map((path) => `  <url><loc>${site}${path}</loc></url>`);
+const updated = {
+  '/': HOMEPAGE_UPDATED,
+  '/guides/': guides.map((guide) => guide.updated).sort().at(-1),
+  ...Object.fromEntries(guides.map((guide) => [guidePath(guide.slug), guide.updated])),
+};
+const urls = ['/', ...guidePages.map(({ path }) => path)].map((path) => {
+  if (!updated[path]) throw new Error(`No update date for ${path}`);
+  return `  <url><loc>${site}${path}</loc><lastmod>${updated[path]}</lastmod></url>`;
+});
 await writeFile(`${dist}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
 // GitHub Pages serves this with a real 404 status. The router shows the "Page not found" view.
