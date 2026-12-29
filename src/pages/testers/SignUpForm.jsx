@@ -168,7 +168,7 @@ export default function SignUpForm({ onDone }) {
         </div>
       </div>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        We store what you enter here to run the testing program: to let your email in, to invite you to Discord and to tell you about new test versions. To be removed, write to{' '}
+        We store what you enter here to run the testing program: to let your email in, to invite you to Discord and to tell you about new test versions. Our emails are sent through Resend. To be removed, write to{' '}
         <a href="mailto:support@zynclo.com" className="font-bold underline underline-offset-2 hover:text-foreground">support@zynclo.com</a>.
       </p>
     </form>
