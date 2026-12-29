@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import { OS_ORDER, OS_META, assetHref, formatSize } from '../../lib/downloads.js';
 
-export default function DownloadButtons({ release, tone = 'light', size = 'md', className = '' }) {
-  const { version, assets, loading, confirmed } = release;
-  const platforms = loading ? OS_ORDER : OS_ORDER.filter(os => assets[os]);
+export default function DownloadButtons({ release, first = null, tone = 'light', size = 'md', className = '' }) {
+  const { version, assets, loading, confirmed, base } = release;
+  const order = first ? [first, ...OS_ORDER.filter(os => os !== first)] : OS_ORDER;
+  const platforms = loading ? order : order.filter(os => assets[os]);
   const unavailable = !loading && !platforms.length;
 
   // A click before the check ends waits for it, so nobody lands on an installer that was just replaced.
@@ -12,8 +13,8 @@ export default function DownloadButtons({ release, tone = 'light', size = 'md', 
   useEffect(() => {
     if (!wanted || !confirmed) return;
     setWanted(null);
-    if (assets[wanted]) window.location.assign(assetHref(assets[wanted]));
-  }, [wanted, confirmed, assets]);
+    if (assets[wanted]) window.location.assign(assetHref(assets[wanted], base));
+  }, [wanted, confirmed, assets, base]);
 
   return (
     <div className={`downloads ${className}`} data-tone={tone}>
@@ -25,7 +26,7 @@ export default function DownloadButtons({ release, tone = 'light', size = 'md', 
           return (
             <a
               key={os}
-              href={asset ? assetHref(asset) : undefined}
+              href={asset ? assetHref(asset, base) : undefined}
               data-os={os}
               onClick={(event) => {
                 if (confirmed || event.metaKey || event.ctrlKey || event.shiftKey) return;

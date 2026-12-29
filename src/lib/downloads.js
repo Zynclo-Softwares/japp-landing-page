@@ -50,7 +50,7 @@ export function formatSize(bytes) {
   return `${Math.round(bytes / 1_000_000)} MB`;
 }
 
-/** Absolute URL for an asset entry returned by the index. */
-export function assetHref(asset) {
-  return `${DOWNLOAD_API_BASE}${asset.url}`;
+/** Absolute URL for an asset entry returned by the index. The test app's installers come from another server. */
+export function assetHref(asset, base = DOWNLOAD_API_BASE) {
+  return `${base}${asset.url}`;
 }

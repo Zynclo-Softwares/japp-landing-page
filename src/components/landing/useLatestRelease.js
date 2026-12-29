@@ -7,10 +7,12 @@ import { DOWNLOADS_ENDPOINT, builtInRelease, parseRelease } from '../../lib/down
  *
  * Starts from the release built into the page, then checks the public index once per mount.
  * `confirmed` turns true when that check ends, because the API only serves the newest installers.
+ *
+ * Pass `base` to offer the installers of another server, which are never built into the page.
  */
-export default function useLatestRelease() {
+export default function useLatestRelease(base) {
   const [state, setState] = useState(() => {
-    const release = builtInRelease();
+    const release = base ? null : builtInRelease();
     return { version: null, assets: {}, ...release, loading: !release, confirmed: false, error: null };
   });
 
@@ -20,7 +22,7 @@ export default function useLatestRelease() {
       ? AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)])
       : controller.signal;
 
-    fetch(DOWNLOADS_ENDPOINT, { signal, headers: { Accept: 'application/json' } })
+    fetch(base ? `${base}/api/downloads/latest` : DOWNLOADS_ENDPOINT, { signal, headers: { Accept: 'application/json' } })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -36,7 +38,7 @@ export default function useLatestRelease() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [base]);
 
-  return state;
+  return { ...state, base };
 }

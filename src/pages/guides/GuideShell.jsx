@@ -2,7 +2,7 @@ import Nav from '@/components/landing/Nav.jsx';
 import Footer from '@/components/landing/Footer.jsx';
 import useTheme from '@/hooks/use-theme.js';
 
-export default function GuideShell({ children }) {
+export default function GuideShell({ children, width = 'max-w-[46rem]' }) {
   const [theme, toggleTheme] = useTheme();
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -13,7 +13,7 @@ export default function GuideShell({ children }) {
         Skip to content
       </a>
       <Nav theme={theme} toggleTheme={toggleTheme} home="/" />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[46rem] px-5 py-12 md:py-20">
+      <main id="main-content" tabIndex={-1} className={`mx-auto ${width} px-5 py-12 md:py-20`}>
         {children}
       </main>
       <Footer theme={theme} />
