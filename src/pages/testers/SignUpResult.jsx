@@ -18,7 +18,7 @@ export function Waitlisted({ email }) {
     <div>
       <Heading>You’re on the waiting list.</Heading>
       <p className={text}>
-        All tester places are taken right now. We’ll write to <strong className="text-foreground">{email}</strong> when one is free. You don’t need to sign up again.
+        All tester places are taken right now, so we saved your sign-up for <strong className="text-foreground">{email}</strong>. Already a tester? Nothing changes, you can still sign in.
       </p>
       <p className={text}>
         Until then, you can use the normal version. It is <a href="/#download" className="font-bold text-[var(--accent-ink)] underline underline-offset-2">free to install</a>.
@@ -39,7 +39,7 @@ export function Accepted({ email, os }) {
     <div>
       <Heading>You’re in. Welcome!</Heading>
       <p className={text}>
-        Install the test app, then sign in with {email ? <strong className="text-foreground">{email}</strong> : 'the email you signed up with'}. Other emails can’t get in.
+        Install the test app, then sign in with {email ? <strong className="text-foreground">{email}</strong> : 'the email you signed up with'} within 7 days to keep your place. Other emails can’t get in.
       </p>
       <div className="mt-7">
         <div className="touch-hidden">

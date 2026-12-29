@@ -6,7 +6,7 @@ import { findErrors, readForm, signUp } from '@/lib/testers.js';
 const PROBLEMS = {
   invalid: 'Something in the form is not right yet. Please check it and send it again.',
   busy: 'That was too many tries. Please wait a while, then send it again. Everything you typed is still here.',
-  down: 'We can’t reach our server right now. Everything you typed is still here. Please try again in a moment.',
+  down: 'Our server can’t take your sign-up right now. Everything you typed is still here. Please try again in a moment.',
 };
 
 const KINDS = [
@@ -104,7 +104,7 @@ export default function SignUpForm({ onDone }) {
 
   return (
     <form ref={form} onSubmit={submit} onInput={clearError} onBlur={checkField} noValidate aria-labelledby="join-heading" className="space-y-6">
-      <TextField name="name" label="Name" autoComplete="name" maxLength={100} error={errors.name} />
+      <TextField name="name" label="Name" autoComplete="name" maxLength={80} error={errors.name} />
       <TextField
         name="email" type="email" label="Email" autoComplete="email" maxLength={254} error={errors.email} {...exact}
         hint={<>Use the email you will sign in with, also for Google or Apple. Other emails can’t get in. With Apple, choose “Share My Email”, not “Hide My Email”.</>}
@@ -147,7 +147,7 @@ export default function SignUpForm({ onDone }) {
         <FieldError name="technical">{errors.technical}</FieldError>
       </fieldset>
 
-      {techy && <TextField name="github" label="GitHub username" optional autoComplete="off" maxLength={40} error={errors.github} {...exact} />}
+      {techy && <TextField name="github" label="GitHub username" optional autoComplete="off" error={errors.github} {...exact} />}
 
       {/* People never see this field. Only bots fill it in. */}
       <div aria-hidden="true" className="absolute left-[-9999px]">
@@ -168,7 +168,7 @@ export default function SignUpForm({ onDone }) {
         </div>
       </div>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        We store what you enter here to run the testing program: to let your email in and to reach you. To be removed, write to{' '}
+        We store what you enter here to run the testing program: to let your email in, to invite you to Discord and to tell you about new test versions. To be removed, write to{' '}
         <a href="mailto:support@zynclo.com" className="font-bold underline underline-offset-2 hover:text-foreground">support@zynclo.com</a>.
       </p>
     </form>

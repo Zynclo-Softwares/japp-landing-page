@@ -50,13 +50,17 @@ const REFUSED = {
 };
 
 /**
- * Reads the form into plain text values. People often type usernames with an "@" in front.
+ * Reads the form into plain text values. People often type usernames with an "@" in front, or paste their GitHub link.
  * @returns {Record<string, string>}
  */
 export function readForm(form) {
   const data = new FormData(form);
   const values = Object.fromEntries([...Object.keys(checks), 'website'].map((key) => [key, String(data.get(key) ?? '').trim()]));
-  return { ...values, discord: values.discord.replace(/^@/, ''), github: values.github.replace(/^@/, '') };
+  return {
+    ...values,
+    discord: values.discord.replace(/^@/, ''),
+    github: values.github.replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/^@|\/$/g, ''),
+  };
 }
 
 /** `{ field: message }` for every field that needs a change, in the order of the form. */
