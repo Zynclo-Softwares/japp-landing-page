@@ -23,6 +23,7 @@ export default function Footer({ theme, version }) {
           </div>
           <div className="flex flex-wrap items-center gap-6 text-sm font-semibold text-muted-foreground">
             <a href="/guides/" className="py-2 hover:text-foreground">Guides</a>
+            <a href="/testers/" className="py-2 hover:text-foreground">Become a tester</a>
             {['Privacy', 'Terms'].map(label => (
               <button key={label} type="button" onClick={() => setToast(true)} className="py-2 hover:text-foreground">
                 {label}
