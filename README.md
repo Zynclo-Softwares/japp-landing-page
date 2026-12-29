@@ -19,6 +19,10 @@ Run `npm run lint` and `npm run typecheck` to check the source. Run `npm run bui
 
 Anything rendered on the landing page must give the same output at build time and in the browser. Read `window`, `document` or `navigator` in effects and event handlers, not during render.
 
+## Testers page
+
+`/testers/` is the sign-up for the testing program. Its text is in `src/pages/testers/`. The server address, the Discord invite link and the page's title are in `src/lib/testers.js`. While the invite link is empty, the page says that we send the invite. To try the form against another server, set `VITE_TESTERS_API` for `npm run dev` or `npm run build`.
+
 ## Hosting and downloads
 
 Pushes to `main` run `.github/workflows/deploy.yml`, which publishes `dist/` to GitHub Pages. `public/CNAME` sets the custom domain, and `public/images/` contains the icons, social image and theme-specific screenshots.

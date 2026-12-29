@@ -1,5 +1,5 @@
 // Runs after both Vite builds. Puts the rendered page into dist/index.html, so search engines
-// and link previews see the content without running JavaScript. Also writes the guides, sitemap.xml and 404.html.
+// and link previews see the content without running JavaScript. Also writes the guides, the testers page, sitemap.xml and 404.html.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DOWNLOAD_API_BASE, parseRelease } from '../src/lib/downloads.js';
@@ -10,7 +10,7 @@ const HOMEPAGE_UPDATED = '2026-12-26T18:54:40-05:00';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const server = fileURLToPath(new URL('../dist-ssr/', import.meta.url));
-const { guidePages, render, structuredData } = await import(pathToFileURL(`${server}entry-server.js`).href);
+const { guidePages, render, structuredData, testersPage } = await import(pathToFileURL(`${server}entry-server.js`).href);
 const template = await readFile(`${dist}index.html`, 'utf8');
 
 // A function replacement, so "$&" and friends in the content are never treated as patterns.
@@ -43,12 +43,13 @@ globalThis.__BUILT_IN_RELEASE__ = release;
 const releaseJson = release
   ? `\n    <script type="application/json" id="built-in-release">${JSON.stringify(release).replace(/</g, '\\u003c')}</script>`
   : '';
+const pages = [...guidePages, testersPage];
 const page = swap(swap(template, /<!--structured-data-->/, jsonLd(structuredData) + releaseJson), /<!--app-html-->/, render('/'));
 await writeFile(`${dist}index.html`, page.replace(/\s*<!--\/?page-meta-->/g, ''));
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const site = 'https://just-apply.zynclo.com';
-for (const { path, title, description, type, data } of guidePages) {
+for (const { path, title, description, type, data } of pages) {
   const url = site + path;
   const head = [
     `<title>${escape(title)}</title>`,
@@ -74,8 +75,9 @@ const updated = {
   '/': HOMEPAGE_UPDATED,
   '/guides/': guides.map((guide) => guide.updated).sort().at(-1),
   ...Object.fromEntries(guides.map((guide) => [guidePath(guide.slug), guide.updated])),
+  [testersPage.path]: testersPage.updated,
 };
-const urls = ['/', ...guidePages.map(({ path }) => path)].map((path) => {
+const urls = ['/', ...pages.map(({ path }) => path)].map((path) => {
   if (!updated[path]) throw new Error(`No update date for ${path}`);
   return `  <url><loc>${site}${path}</loc><lastmod>${updated[path]}</lastmod></url>`;
 });
@@ -86,4 +88,4 @@ const notFound = '<title>Page not found | Just Apply</title>\n    <meta name="ro
 await writeFile(`${dist}404.html`, swap(swap(template, /<!--page-meta-->[\s\S]*<!--\/page-meta-->/, notFound), /<!--app-html-->/, ''));
 
 await rm(server, { recursive: true, force: true });
-console.log(`prerendered index.html with ${release ? `installers for ${release.version}` : 'NO built-in installers'} (${(page.length / 1024).toFixed(1)} kB), ${guidePages.length} guide pages, sitemap.xml and 404.html`);
+console.log(`prerendered index.html with ${release ? `installers for ${release.version}` : 'NO built-in installers'} (${(page.length / 1024).toFixed(1)} kB), ${pages.length} more pages, sitemap.xml and 404.html`);

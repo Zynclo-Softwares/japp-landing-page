@@ -7,6 +7,7 @@ import CompareTools from './pages/guides/CompareTools.jsx';
 import TailorResume from './pages/guides/TailorResume.jsx';
 import TrackApplications from './pages/guides/TrackApplications.jsx';
 import WorkdayApplications from './pages/guides/WorkdayApplications.jsx';
+import Testers from './pages/testers/Testers.jsx';
 
 // The router comes from main.jsx in the browser and entry-server.jsx at build time.
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
       <Route path="/guides/fill-out-workday-applications-faster" element={<WorkdayApplications />} />
       <Route path="/guides/can-ai-apply-to-jobs-for-you" element={<AiApplySafely />} />
       <Route path="/guides/track-job-applications" element={<TrackApplications />} />
+      <Route path="/testers" element={<Testers />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
