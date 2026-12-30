@@ -158,6 +158,8 @@ export default function SignUpForm({ onDone }) {
         <button
           type="submit"
           aria-disabled={busy}
+          // Keeps the focus in the field during the click. Otherwise a new error could push the button away before the release.
+          onMouseDown={(event) => event.preventDefault()}
           className={`squishy min-h-14 w-full rounded-xl bg-primary px-4 py-3 font-extrabold text-primary-foreground ${busy ? 'cursor-wait' : ''}`}
         >
           {busy ? 'Sending…' : 'Join the testers'}
