@@ -385,6 +385,18 @@
   100% { transform: translateY(0); opacity: 1; }
 }
 
+/* Testers page: the picture fills the space beside the long form. Smaller screens skip it, so the form comes first. */
+.join-art { display: none; }
+@media (min-width: 64rem) {
+  .join-art { display: block; width: 100%; margin-top: 2.5rem; overflow: visible; }
+  .join-aside[data-done] .join-art { max-height: 20rem; }
+}
+/* The text and the picture stay in view next to the form. The picture shrinks to fit the window, and a very low window just scrolls. */
+@media (min-width: 64rem) and (min-height: 45rem) {
+  .join-aside { position: sticky; top: 6.5rem; align-self: start; }
+  .join-aside:not([data-done]) .join-art { max-height: calc(100svh - 20rem); }
+}
+
 /* ---------- Guides: long-form text ---------- */
 .guide { font-size: 1.0625rem; line-height: 1.75; }
 .guide > * + * { margin-top: 1.25rem; }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import GuideShell from '@/pages/guides/GuideShell.jsx';
 import SignUpForm from './SignUpForm.jsx';
 import { Accepted, Waitlisted } from './SignUpResult.jsx';
-import { DiscordArt, InstallArt, SignUpArt } from './StepArt.jsx';
+import { DiscordArt, FeedbackArt, InstallArt, SignUpArt } from './StepArt.jsx';
 
 const steps = [
   { Art: SignUpArt, title: 'Sign up.', desc: 'One short form. It costs nothing.' },
@@ -44,10 +44,10 @@ export default function Testers() {
         <h2 id="steps-heading" className="sr-only">How it works</h2>
         <ol className="grid gap-4 md:grid-cols-3">
           {steps.map(({ Art, title, desc }, index) => (
-            <li key={title} className="surface-card grid grid-cols-[8.5rem_1fr] items-center gap-4 rounded-2xl bg-card p-4 md:block md:p-6">
+            <li key={title} className="surface-card grid grid-cols-[8.5rem_1fr] items-center gap-4 rounded-2xl bg-card p-4 md:block lg:p-5">
               <Art />
-              <div className="md:mt-5">
-                <h3 className="text-lg font-bold md:text-xl">
+              <div className="md:mt-4">
+                <h3 className="text-lg font-bold">
                   <span aria-hidden="true" className="mr-2 text-[var(--accent-ink)]">{index + 1}</span>{title}
                 </h3>
                 <p className="mt-1 leading-relaxed text-foreground/75">{desc}</p>
@@ -58,13 +58,14 @@ export default function Testers() {
       </section>
 
       <section id="join" aria-labelledby="join-heading" className="mt-14 grid scroll-mt-8 gap-8 md:mt-20 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-        <div>
+        <div className="join-aside" data-done={result?.status}>
           <h2 id="join-heading" className="text-3xl font-bold tracking-tight md:text-5xl">{result ? 'Thank you.' : 'Join the testers.'}</h2>
           {!result && (
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/75">
               You don’t need to be a developer. Tell us what you like, what breaks and what annoys you.
             </p>
           )}
+          {result?.status !== 'waitlist' && <FeedbackArt />}
         </div>
         <div className="surface-card relative rounded-2xl bg-card p-4 sm:p-8">
           {!result && <SignUpForm onDone={setResult} />}
