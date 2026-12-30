@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import GuideShell from '@/pages/guides/GuideShell.jsx';
+import CrewArt from './CrewArt.jsx';
 import SignUpForm from './SignUpForm.jsx';
 import { Accepted, Waitlisted } from './SignUpResult.jsx';
-import { DiscordArt, FeedbackArt, InstallArt, SignUpArt } from './StepArt.jsx';
+import { DiscordArt, InstallArt, SignUpArt } from './StepArt.jsx';
 
 const steps = [
   { Art: SignUpArt, title: 'Sign up.', desc: 'One short form. It costs nothing.' },
@@ -65,7 +66,7 @@ export default function Testers() {
               You don’t need to be a developer. Tell us what you like, what breaks and what annoys you.
             </p>
           )}
-          {result?.status !== 'waitlist' && <FeedbackArt />}
+          {result?.status !== 'waitlist' && <CrewArt />}
         </div>
         <div className="surface-card relative rounded-2xl bg-card p-4 sm:p-8">
           {!result && <SignUpForm onDone={setResult} />}
