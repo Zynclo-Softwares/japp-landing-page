@@ -28,3 +28,5 @@ Anything rendered on the landing page must give the same output at build time an
 Pushes to `main` run `.github/workflows/deploy.yml`, which publishes `dist/` to GitHub Pages. `public/CNAME` sets the custom domain, and `public/images/` contains the icons, social image and theme-specific screenshots.
 
 The download buttons read the public release index from `https://just-apply-app.zynclo.com/api/downloads/latest`. On localhost, use Vite's dev or preview server so the public index is available through its proxy. Production requests go directly to the release service. If it is unavailable, the page still loads and shows a download availability message.
+
+The build also puts the current installer links into the page. Every hour, `.github/workflows/refresh-after-release.yml` compares the live page with the release index and starts a deploy if a newer release is out. GitHub pauses scheduled workflows in public repositories after 60 days without a commit and sends an email. Turn it back on from the Actions tab.
