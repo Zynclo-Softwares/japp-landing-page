@@ -1,0 +1,45 @@
+name: Refresh after a release
+
+# The deployed page contains the installer links of the release that was current when it was
+# built, and the server only offers the newest installers. So after a Just Apply release the
+# saved links stop working for search engines until the page is built again. This check compares
+# the two every hour and starts a deploy only when they differ.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write # to start deploy.yml
+
+concurrency:
+  group: refresh-after-release
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Deploy if the page is behind the current release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_URL: https://just-apply-app.zynclo.com/api/downloads/latest
+          PAGE_URL: https://just-apply.zynclo.com/
+        run: |
+          # An outage is not a reason to deploy or to send a failure email. The next run tries again.
+          fetch() { curl -fsSL --retry 3 --max-time 20 "$1"; }
+          if ! latest=$(fetch "$RELEASE_URL" | jq -er '.version'); then
+            echo "::warning::Could not read the current release."; exit 0
+          fi
+          # Some curl versions exit 0 on an HTTP error when --retry is set, so also check for an empty page.
+          if ! page=$(fetch "$PAGE_URL") || [ -z "$page" ]; then
+            echo "::warning::Could not read the page."; exit 0
+          fi
+
+          if grep -qF "\"version\":\"$latest\"" <<< "$page"; then
+            echo "The page already links to $latest."
+          else
+            echo "::notice::The page is behind $latest. Starting a deploy."
+            gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
